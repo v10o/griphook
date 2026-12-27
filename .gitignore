@@ -1,0 +1,27 @@
+node_modules/
+out/
+dist/
+coverage/
+*.local
+*.log
+.env
+.env.*
+!.env.example
+
+# Fetched engine binaries are never committed.
+resources/bin/
+
+# Local crash dumps and build artifacts. Anchored to the repo root so a future
+# src/core module is not ignored by accident.
+/core
+/core.*
+*.core
+*.heapsnapshot
+*.tsbuildinfo
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

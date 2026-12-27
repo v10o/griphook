@@ -1,0 +1,16 @@
+# pnpm 12 keeps install policy here. This is not a workspace declaration:
+# there is no `packages:` key and this repo is intentionally not a monorepo.
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+
+# Windows-only Squirrel tooling pulled in by electron-builder (via
+# electron-builder-squirrel-windows). Linux AppImage builds never run it.
+allowBuilds:
+  electron-winstaller: false
+
+minimumReleaseAgeExclude:
+  - electron@45.7.0
+  - '@opencode/client@2.5.1'
+  - '@opencode/protocol@2.5.1'
+  - '@opencode/schema@2.5.1'

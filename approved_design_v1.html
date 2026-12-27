@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1360">
+<title>Griphook — UI mockup</title>
+<style>
+/* ---------- Tokens (4px scale) ---------- */
+:root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;
+  --bg:#FAFAF7;--surface:#FFFEFB;--sunk:#F3F2EE;--hover:#EFEEE9;
+  --line:#E4E2DC;--line-strong:#CDCAC2;
+  --ink:#1C1B19;--ink-2:#46443F;--ink-3:#6A675F;
+  --accent:#2F4A6B;--accent-ink:#FFFFFF;--accent-tint:#E9EEF3;
+  --ok:#557552;--warn:#94732F;--err:#9A4C43;
+  --add-bg:#EAF0E5;--add-ink:#2C4729;--add-gutter:#DCE6D5;
+  --del-bg:#F5E9E6;--del-ink:#6A2D25;--del-gutter:#EDDAD5;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+.theme-dark{
+  --bg:#161614;--surface:#1C1C19;--sunk:#121210;--hover:#24231F;
+  --line:#2D2C28;--line-strong:#3E3C37;
+  --ink:#ECEAE4;--ink-2:#BDBAB2;--ink-3:#8F8C84;
+  --accent:#93ACC8;--accent-ink:#111821;--accent-tint:#1E2630;
+  --ok:#8DAE88;--warn:#C9A766;--err:#D08A80;
+  --add-bg:#1C2619;--add-ink:#B9D2B2;--add-gutter:#223020;
+  --del-bg:#2A1C19;--del-ink:#E2B8B0;--del-gutter:#33211E;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#EDECE7;color:#1C1B19;font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+code,kbd,pre,.mono{font-family:var(--mono);font-size:12.5px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+:focus{outline:none}
+:focus-visible{outline:1px solid var(--accent);outline-offset:2px;border-radius:0}
+
+/* ---------- Document frame ---------- */
+.doc-head{width:1280px;margin:0 auto;padding:var(--s16) 0 var(--s8)}
+.doc-head h1{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.doc-head p{color:#5E5B54;margin-top:var(--s2);max-width:720px}
+.screen{width:1280px;margin:0 auto var(--s16)}
+.screen-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5B54;margin-bottom:var(--s3)}
+.screen-label span{font-weight:400;text-transform:none;letter-spacing:0;margin-left:var(--s2)}
+.artboard{width:1280px;background:var(--bg);color:var(--ink);border:1px solid #D6D4CD;border-radius:4px;overflow:hidden;position:relative}
+.sub-label{font-size:12px;color:#5E5B54;margin:var(--s6) 0 var(--s3)}
+
+/* ---------- Window chrome ---------- */
+.titlebar{height:40px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);border-bottom:1px solid var(--line);background:var(--bg)}
+.lights{display:flex;gap:var(--s2)}
+.lights i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line-strong);display:block}
+.app-name{font-weight:600;font-size:13px;letter-spacing:.01em}
+.crumb{color:var(--ink-3);font-size:13px}
+.crumb b{color:var(--ink-2);font-weight:500}
+.titlebar .spacer{flex:1}
+
+/* ---------- Primitives ---------- */
+.btn{display:inline-flex;align-items:center;gap:var(--s2);height:32px;padding:0 var(--s4);font:500 13px/1 var(--sans);border-radius:2px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent)}
+.btn-quiet{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn-danger{color:var(--err);border-color:var(--line-strong)}
+.btn-sm{height:26px;padding:0 var(--s3);font-size:12px}
+.btn[disabled]{color:var(--ink-3);background:var(--sunk);cursor:not-allowed}
+.kbd{font:11px/1 var(--mono);padding:2px var(--s1);border:1px solid var(--line);border-radius:2px;color:var(--ink-3)}
+
+.field{display:flex;flex-direction:column;gap:var(--s2)}
+.field label,.label{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.02em}
+.hint{font-size:12px;color:var(--ink-3)}
+.input,.select{height:36px;width:100%;padding:0 var(--s3);border:1px solid var(--line-strong);border-radius:2px;background:var(--surface);color:var(--ink);font:14px var(--sans)}
+.input.mono{font-family:var(--mono);font-size:13px}
+.select-wrap{position:relative}
+.select{appearance:none;-webkit-appearance:none;padding-right:var(--s8)}
+.select-wrap::after{content:"\25BE";position:absolute;right:var(--s3);top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:12px;pointer-events:none}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.dot-ok{background:var(--ok)}.dot-warn{background:var(--warn)}.dot-err{background:var(--err)}.dot-idle{background:transparent;border:1px solid var(--ink-3)}
+.tag{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:var(--s1) 6px;border:1px solid var(--line-strong);border-radius:2px;color:var(--ink-2);background:var(--surface)}
+.muted{color:var(--ink-3)}
+.add{color:var(--add-ink)}.del{color:var(--del-ink)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- 1 · First run ---------- */
+.onboard{min-height:760px;display:grid;place-items:center;padding:var(--s16) 0}
+.onboard-card{width:520px}
+.onboard-card h2{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.lede{color:var(--ink-2);margin-top:var(--s3);font-size:15px}
+.steps{display:flex;gap:var(--s4);margin-top:var(--s8);font-size:12px;color:var(--ink-3)}
+.steps li{display:flex;align-items:center;gap:var(--s2)}
+.steps li[aria-current]{color:var(--ink)}
+.steps .n{width:20px;height:20px;border:1px solid var(--line-strong);border-radius:2px;display:grid;place-items:center;font:11px var(--mono)}
+.steps li[aria-current] .n{border-color:var(--accent);color:var(--accent)}
+.form{display:flex;flex-direction:column;gap:var(--s6);margin-top:var(--s8)}
+.test-row{display:flex;align-items:center;gap:var(--s4)}
+.status-ok{display:flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--ink-2)}
+.status-ok b{color:var(--ink);font-weight:600}
+.adopt{border-left:3px solid var(--accent);background:var(--accent-tint);padding:var(--s4) var(--s5);border-radius:0 4px 4px 0;display:flex;gap:var(--s4);align-items:flex-start;justify-content:space-between}
+.adopt p{font-size:13px;color:var(--ink-2)}
+.adopt p b{color:var(--ink)}
+.onboard-foot{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s10);padding-top:var(--s6);border-top:1px solid var(--line)}
+
+/* ---------- 2 · Home ---------- */
+.home{padding:var(--s16) 160px var(--s16);min-height:640px}
+.home-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:var(--s8)}
+.home-head h2{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.home-head p{color:var(--ink-3);margin-top:var(--s1)}
+.home-actions{display:flex;gap:var(--s2)}
+.proj-table{width:100%;border-collapse:collapse}
+.proj-table th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:0 var(--s4) var(--s3);border-bottom:1px solid var(--line)}
+.proj-table td{padding:var(--s4);border-bottom:1px solid var(--line);vertical-align:middle}
+.proj-table tr:hover td{background:var(--surface)}
+.proj-name{font-weight:600}
+.proj-path{font:12.5px var(--mono);color:var(--ink-3)}
+.branch{font:12.5px var(--mono);color:var(--ink-2)}
+.branch::before{content:"\2387  ";color:var(--ink-3)}
+.when{color:var(--ink-3);font-size:13px;text-align:right;white-space:nowrap}
+.empty{min-height:520px;display:grid;place-items:center;text-align:center}
+.empty-mark{width:48px;height:48px;border:1px solid var(--line-strong);border-radius:2px;margin:0 auto var(--s6);position:relative}
+.empty-mark::after{content:"";position:absolute;left:11px;right:11px;top:23px;height:1px;background:var(--ink-3)}
+.empty h3{font-size:18px;font-weight:600}
+.empty p{color:var(--ink-3);margin:var(--s2) auto var(--s6);max-width:380px}
+
+/* ---------- 3 · Session ---------- */
+.app{display:grid;grid-template-columns:272px 1fr;height:880px}
+.rail{border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg);min-height:0}
+.rail-sec{padding:var(--s4)}
+.rail-sec + .rail-sec{border-top:1px solid var(--line)}
+.rail-title{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:var(--s2)}
+.sessions{flex:1;overflow:hidden}
+.sess{display:block;padding:var(--s2) var(--s3);border-radius:2px;border-left:2px solid transparent;color:var(--ink);text-decoration:none;margin-left:calc(-1 * var(--s3) + 2px)}
+.sess + .sess{margin-top:2px}
+.sess:hover{background:var(--hover)}
+.sess[aria-current]{background:var(--surface);border-left-color:var(--accent);outline:1px solid var(--line)}
+.sess-t{font-size:13px;font-weight:500;display:flex;align-items:center;gap:var(--s2)}
+.sess-m{font-size:12px;color:var(--ink-3);margin-top:2px}
+.pick{display:flex;flex-direction:column;gap:var(--s1)}
+.pick + .pick{margin-top:var(--s3)}
+.pick .select{height:32px;font-size:13px}
+.pick-desc{font-size:12px;color:var(--ink-3)}
+.rail-foot{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-3)}
+
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.topbar{height:48px;display:flex;align-items:center;gap:var(--s6);padding:0 var(--s8);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:var(--s6);height:100%}
+.tab{display:flex;align-items:center;height:100%;font-size:13px;color:var(--ink-3);text-decoration:none;border-bottom:1px solid transparent;margin-bottom:-1px}
+.tab[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .count{font:11px var(--mono);margin-left:6px;color:var(--ink-3)}
+.topbar .spacer{flex:1}
+.meta{font-size:12px;color:var(--ink-3);display:flex;gap:var(--s4);align-items:center}
+
+.convo{flex:1;overflow:hidden;padding:var(--s8) 0}
+.col{max-width:760px;margin:0 auto;padding:0 var(--s8)}
+.msg{margin-bottom:var(--s8)}
+.who{font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:var(--s2);display:flex;gap:var(--s2);align-items:center}
+.who .muted{font-weight:400}
+.msg-user .bubble{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:var(--s3) var(--s4)}
+.msg p + p{margin-top:var(--s3)}
+.msg code{background:var(--sunk);padding:1px var(--s1);border-radius:2px}
+.caret{display:inline-block;width:2px;height:16px;background:var(--ink);vertical-align:-3px;margin-left:2px}
+
+.timeline{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:var(--s4) 0}
+.timeline-head{display:flex;justify-content:space-between;padding:var(--s2) var(--s4);font-size:12px;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.tool{border-top:1px solid var(--line)}
+.timeline-head + .tool{border-top:0}
+.tool > summary{list-style:none;display:grid;grid-template-columns:16px 56px 1fr auto auto;gap:var(--s3);align-items:center;padding:var(--s2) var(--s4);cursor:pointer;font-size:13px;border-left:3px solid transparent}
+.tool > summary::-webkit-details-marker{display:none}
+.tool > summary::before{content:"\203A";color:var(--ink-3);font-size:14px;line-height:1;transition:none}
+.tool[open] > summary::before{content:"\2304";font-size:12px}
+.tool > summary:hover{background:var(--hover)}
+.tool.ok > summary{border-left-color:var(--ok)}
+.tool.run > summary{border-left-color:var(--warn)}
+.tool.err > summary{border-left-color:var(--err)}
+.tool .target{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool .detail{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.state{font-size:11.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px;min-width:84px;justify-content:flex-end}
+.tool-body{padding:0 var(--s4) var(--s3) calc(var(--s4) + 3px + 16px + var(--s3))}
+.term{background:var(--sunk);border:1px solid var(--line);border-radius:2px;padding:var(--s3);font:12px/1.6 var(--mono);color:var(--ink-2);white-space:pre;overflow:hidden;margin:0}
+.term .p{color:var(--ink-3)}
+
+.composer{border-top:1px solid var(--line);padding:var(--s4) 0 var(--s6)}
+.composer-box{border:1px solid var(--line-strong);border-radius:4px;background:var(--surface)}
+.composer textarea{display:block;width:100%;min-height:72px;border:0;resize:none;padding:var(--s3) var(--s4);font:14px/1.5 var(--sans);background:transparent;color:var(--ink)}
+.composer textarea::placeholder{color:var(--ink-3)}
+.composer-bar{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s4);border-top:1px solid var(--line)}
+.composer-bar .spacer{flex:1}
+.ctx{font-size:12px;color:var(--ink-3);display:flex;gap:var(--s3);align-items:center}
+.stop-sq{width:8px;height:8px;background:currentColor;display:inline-block}
+
+/* ---------- 4 · Permission modal ---------- */
+.scrim{height:760px;background:var(--sunk);display:grid;place-items:center;position:relative}
+.ghost{position:absolute;inset:0;display:grid;grid-template-columns:272px 1fr;opacity:1}
+.ghost .g-rail{border-right:1px solid var(--line)}
+.ghost .g-line{height:8px;background:var(--line);margin:var(--s4) var(--s6);border-radius:2px}
+.modal{position:relative;width:600px;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px}
+.modal-head{padding:var(--s6) var(--s6) var(--s4);display:flex;gap:var(--s3);align-items:flex-start}
+.modal-head h3{font-size:17px;font-weight:600}
+.modal-head p{color:var(--ink-3);font-size:13px;margin-top:var(--s1)}
+.modal-body{padding:0 var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s4)}
+.cmd{background:var(--sunk);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:2px;padding:var(--s3) var(--s4);font:13px/1.5 var(--mono);color:var(--ink)}
+.cmd .p{color:var(--ink-3)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:var(--s2) var(--s4);font-size:13px}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.risk{font-size:13px;color:var(--ink-2);display:flex;gap:var(--s2);align-items:baseline}
+.risk b{color:var(--ink)}
+.modal-foot{padding:var(--s4) var(--s6);border-top:1px solid var(--line);display:flex;align-items:center;gap:var(--s2)}
+.modal-foot .spacer{flex:1}
+.scope{font-size:12px;color:var(--ink-3);padding:0 var(--s6) var(--s4)}
+
+/* ---------- 5 · Changes ---------- */
+.changes{display:grid;grid-template-columns:320px 1fr;flex:1;min-height:0}
+.files{border-right:1px solid var(--line);padding:var(--s4) 0}
+.files-head{display:flex;justify-content:space-between;align-items:center;padding:0 var(--s4) var(--s3);font-size:12px;color:var(--ink-3)}
+.file{display:grid;grid-template-columns:18px 1fr auto;gap:var(--s2);align-items:center;padding:var(--s2) var(--s4);font-size:13px;border-left:2px solid transparent;color:var(--ink);text-decoration:none}
+.file:hover{background:var(--hover)}
+.file[aria-current]{background:var(--surface);border-left-color:var(--accent)}
+.file .st{font:600 11px var(--mono);color:var(--ink-3)}
+.file .fn{font:12.5px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .fn span{color:var(--ink-3)}
+.file .n{font:12px var(--mono);white-space:nowrap}
+.files-foot{padding:var(--s4);border-top:1px solid var(--line);margin-top:var(--s4);display:flex;gap:var(--s2)}
+.diff-wrap{overflow:hidden;padding:var(--s6) var(--s8)}
+.diff-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s4)}
+.diff-head h3{font:600 13.5px var(--mono)}
+.diff{width:100%;border:1px solid var(--line);border-radius:4px;border-collapse:separate;border-spacing:0;font:12.5px/1.65 var(--mono);background:var(--surface);overflow:hidden}
+.diff td{padding:0 var(--s3);white-space:pre;vertical-align:top}
+.diff .ln{width:44px;text-align:right;color:var(--ink-3);padding:0 var(--s2);user-select:none;background:var(--bg)}
+.diff .sg{width:20px;padding:0 0 0 var(--s2);color:var(--ink-3)}
+.diff .hunk td{background:var(--sunk);color:var(--ink-3);padding-top:var(--s1);padding-bottom:var(--s1)}
+.diff .a td{background:var(--add-bg);color:var(--add-ink)}
+.diff .a .ln{background:var(--add-gutter)}
+.diff .d td{background:var(--del-bg);color:var(--del-ink)}
+.diff .d .ln{background:var(--del-gutter)}
+.diff code{font-size:inherit}
+
+/* ---------- 6 · Settings ---------- */
+.settings{display:grid;grid-template-columns:240px 1fr;min-height:880px}
+.snav{border-right:1px solid var(--line);padding:var(--s8) var(--s4)}
+.snav a{display:block;padding:var(--s2) var(--s3);font-size:13px;color:var(--ink-2);text-decoration:none;border-radius:2px;border-left:2px solid transparent}
+.snav a[aria-current]{color:var(--ink);background:var(--surface);border-left-color:var(--accent);outline:1px solid var(--line)}
+.snav h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:0 var(--s3) var(--s3)}
+.scontent{padding:var(--s10) var(--s16);max-width:880px}
+.sgroup + .sgroup{margin-top:var(--s12)}
+.sgroup-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:var(--s4)}
+.sgroup-head h3{font-size:16px;font-weight:600}
+.sgroup-head p{font-size:13px;color:var(--ink-3);margin-top:var(--s1)}
+.list{border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.row{display:grid;align-items:center;gap:var(--s4);padding:var(--s3) var(--s4)}
+.row + .row{border-top:1px solid var(--line)}
+.keys .row{grid-template-columns:180px 1fr 140px auto}
+.perms .row{grid-template-columns:1fr 160px 120px auto}
+.row .name{font-weight:500;display:flex;gap:var(--s2);align-items:center}
+.row .secret{font:12.5px var(--mono);color:var(--ink-2);letter-spacing:.02em}
+.row .sm{font-size:12px;color:var(--ink-3)}
+.add-row{display:grid;grid-template-columns:180px 1fr auto;gap:var(--s3);padding:var(--s4);border-top:1px dashed var(--line-strong);background:var(--bg)}
+.add-row .select,.add-row .input{height:32px;font-size:13px}
+.themes{display:flex;gap:var(--s4)}
+.theme-opt{position:relative}
+.theme-opt input{position:absolute;opacity:0;pointer-events:none}
+.theme-opt label{display:block;width:160px;border:1px solid var(--line-strong);border-radius:4px;padding:var(--s3);cursor:pointer;background:var(--surface)}
+.theme-opt input:checked + label{border-color:var(--accent);outline:1px solid var(--accent)}
+.theme-opt input:focus-visible + label{outline:1px solid var(--accent);outline-offset:2px}
+.swatch{height:64px;border:1px solid var(--line);border-radius:2px;margin-bottom:var(--s2);display:grid;grid-template-columns:32% 1fr}
+.swatch.l{background:#FAFAF7}.swatch.l i{border-right:1px solid #E4E2DC;background:#F3F2EE}
+.swatch.d{background:#161614;border-color:#2D2C28}.swatch.d i{border-right:1px solid #2D2C28;background:#121210}
+.swatch.s{grid-template-columns:1fr 1fr;background:#FAFAF7}.swatch.s i{background:#161614}
+.theme-opt .t{font-size:13px;font-weight:500;display:flex;justify-content:space-between}
+.check{font-size:12px;color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="doc-head">
+  <h1>Griphook — interface mockup</h1>
+  <p>A local-first desktop workshop for working alongside a coding agent. Light theme, one ink-blue accent, near-square controls, hairline structure. Six screens plus a dark variant of the session view.</p>
+</header>
+
+<!-- ============================== 1 · FIRST RUN ============================== -->
+<section class="screen" aria-labelledby="s1">
+  <h2 class="screen-label" id="s1">1 · First run <span>Connect a provider</span></h2>
+  <div class="artboard">
+    <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-name">Griphook</span></div>
+    <div class="onboard">
+      <div class="onboard-card">
+        <h2>Welcome to Griphook.</h2>
+        <p class="lede">A quiet place to work on code with an agent. Everything stays on this machine; only your prompts go to the model provider you choose.</p>
+
+        <ol class="steps" aria-label="Setup progress">
+          <li aria-current="step"><span class="n">1</span>Provider</li>
+          <li><span class="n">2</span>Open a project</li>
+        </ol>
+
+        <form class="form">
+          <div class="field">
+            <label for="prov">Model provider</label>
+            <div class="select-wrap">
+              <select id="prov" class="select">
+                <option selected>Anthropic</option>
+                <option>OpenAI</option>
+                <option>OpenRouter</option>
+                <option>Ollama (local, no key)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="key">API key</label>
+            <input id="key" class="input mono" type="password" value="sk-ant-api03-7f3c19d2e8a44b06" autocomplete="off">
+            <span class="hint">Stored in the system keychain. Never written to project files.</span>
+          </div>
+
+          <div class="test-row">
+            <button class="btn" type="button">Test connection</button>
+            <p class="status-ok" role="status"><span class="dot dot-ok" aria-hidden="true"></span><b>Connected.</b> Model responded in 412 ms.</p>
+          </div>
+
+          <div class="adopt">
+            <p><b>Existing OpenCode config found</b> at <code>~/.config/opencode/opencode.json</code>. Griphook can adopt its providers, agents and permission rules as they are. Nothing in the file is changed.</p>
+            <button class="btn btn-sm" type="button">Adopt config</button>
+          </div>
+        </form>
+
+        <div class="onboard-foot">
+          <button class="btn btn-quiet" type="button">Skip for now</button>
+          <button class="btn btn-primary" type="button">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 2 · HOME ============================== -->
+<section class="screen" aria-labelledby="s2">
+  <h2 class="screen-label" id="s2">2 · Home <span>Recent projects</span></h2>
+  <div class="artboard">
+    <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-name">Griphook</span><span class="spacer"></span><button class="btn btn-quiet btn-sm" type="button">Settings</button></div>
+    <div class="home">
+      <div class="home-head">
+        <div><h2>Projects</h2><p>Open a folder to start a session in it.</p></div>
+        <div class="home-actions">
+          <button class="btn" type="button">Clone repository…</button>
+          <button class="btn btn-primary" type="button">Open folder…</button>
+        </div>
+      </div>
+      <table class="proj-table">
+        <thead><tr><th scope="col">Project</th><th scope="col">Branch</th><th scope="col">Sessions</th><th scope="col" style="text-align:right">Last edited</th></tr></thead>
+        <tbody>
+          <tr><td><div class="proj-name">ledger</div><div class="proj-path">~/code/ledger</div></td><td class="branch">feat/invoice-export</td><td class="muted">6</td><td class="when">12 minutes ago</td></tr>
+          <tr><td><div class="proj-name">griphook-agent</div><div class="proj-path">~/code/nullruntime/griphook-agent</div></td><td class="branch">main</td><td class="muted">14</td><td class="when">Yesterday, 21:40</td></tr>
+          <tr><td><div class="proj-name">ccp-infra</div><div class="proj-path">~/work/ccp/infra</div></td><td class="branch">chore/appgw-tls</td><td class="muted">3</td><td class="when">Mon, 9 Dec</td></tr>
+          <tr><td><div class="proj-name">shadowdriver</div><div class="proj-path">~/code/shadowdriverjs</div></td><td class="branch">release/3.2</td><td class="muted">2</td><td class="when">28 Nov</td></tr>
+          <tr><td><div class="proj-name">dotfiles</div><div class="proj-path">~/dotfiles</div></td><td class="branch">main</td><td class="muted">1</td><td class="when">2 Nov</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="sub-label">2b · Home, empty state</p>
+  <div class="artboard">
+    <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-name">Griphook</span><span class="spacer"></span><button class="btn btn-quiet btn-sm" type="button">Settings</button></div>
+    <div class="empty">
+      <div>
+        <div class="empty-mark" aria-hidden="true"></div>
+        <h3>No projects yet</h3>
+        <p>Open a folder that contains a repository. Griphook reads it in place; nothing is copied or uploaded.</p>
+        <button class="btn btn-primary" type="button">Open folder…</button>
+        <p class="hint" style="margin-top:var(--s4)">or drop a folder anywhere in this window</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 3 · SESSION ============================== -->
+<section class="screen" aria-labelledby="s3">
+  <h2 class="screen-label" id="s3">3 · Session <span>Streaming reply with live tool activity</span></h2>
+  <div class="artboard">
+    <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-name">Griphook</span><span class="crumb">/ <b>ledger</b> / feat/invoice-export</span></div>
+    <div class="app">
+      <!-- left rail -->
+      <aside class="rail" aria-label="Sessions and agent">
+        <div class="rail-sec sessions">
+          <div class="rail-title"><span>Sessions</span><button class="btn btn-quiet btn-sm" type="button">New</button></div>
+          <nav>
+            <a class="sess" href="#" aria-current="page"><div class="sess-t"><span class="dot dot-warn" aria-hidden="true"></span>CSV export for invoices</div><div class="sess-m">Running · 4 files changed</div></a>
+            <a class="sess" href="#"><div class="sess-t"><span class="dot dot-idle" aria-hidden="true"></span>Flaky date test in tax.spec</div><div class="sess-m">Done · 2 hours ago</div></a>
+            <a class="sess" href="#"><div class="sess-t"><span class="dot dot-idle" aria-hidden="true"></span>Rename Customer to Account</div><div class="sess-m">Done · Yesterday</div></a>
+            <a class="sess" href="#"><div class="sess-t"><span class="dot dot-idle" aria-hidden="true"></span>Explain the ledger reconciler</div><div class="sess-m">Done · Mon</div></a>
+            <a class="sess" href="#"><div class="sess-t"><span class="dot dot-idle" aria-hidden="true"></span>Upgrade Prisma to 6</div><div class="sess-m">Stopped · 4 Dec</div></a>
+          </nav>
+        </div>
+        <div class="rail-sec">
+          <div class="pick">
+            <label class="label" for="agent">Agent</label>
+            <div class="select-wrap"><select id="agent" class="select"><option selected>build</option><option>plan (read-only)</option><option>review</option></select></div>
+            <span class="pick-desc">Can edit files and run commands with approval.</span>
+          </div>
+          <div class="pick">
+            <label class="label" for="model">Model</label>
+            <div class="select-wrap"><select id="model" class="select"><option selected>Claude Sonnet · Anthropic</option><option>Claude Opus · Anthropic</option><option>qwen2.5-coder · Ollama</option></select></div>
+          </div>
+        </div>
+        <div class="rail-sec rail-foot"><span>Context 38% used</span><span>Tokens 61k</span></div>
+      </aside>
+
+      <!-- main -->
+      <div class="main">
+        <div class="topbar">
+          <nav class="tabs" aria-label="Session views"><a class="tab" href="#" aria-current="page">Conversation</a><a class="tab" href="#">Changes<span class="count">4</span></a></nav>
+          <span class="spacer"></span>
+          <span class="meta"><span>build · Claude Sonnet</span><span class="kbd">Cmd K</span></span>
+        </div>
+
+        <div class="convo">
+          <div class="col">
+            <div class="msg msg-user">
+              <div class="who">You <span class="muted">· 17:52</span></div>
+              <div class="bubble"><p>Add a CSV export to the invoices page. Reuse the existing money formatter, and make sure totals still match the PDF export. Run the invoice tests when you are done.</p></div>
+            </div>
+
+            <div class="msg">
+              <div class="who">build <span class="muted">· Claude Sonnet</span></div>
+              <p>I will add a <code>toCsv</code> serializer next to the PDF one so both share the same line-item mapping, then wire a button into the invoices toolbar.</p>
+
+              <div class="timeline" role="list" aria-label="Tool activity">
+                <div class="timeline-head"><span>Tool activity · 4 calls</span><span>1 running</span></div>
+                <details class="tool ok" role="listitem">
+                  <summary><span class="tag">Read</span><span class="target">src/invoices/export/pdf.ts</span><span class="detail">148 lines</span><span class="state"><span class="dot dot-ok" aria-hidden="true"></span>Done</span></summary>
+                  <div class="tool-body"><p class="hint">Read lines 1–148. Found <code>mapLineItems()</code> and <code>formatMoney()</code> imports.</p></div>
+                </details>
+                <details class="tool ok" role="listitem">
+                  <summary><span class="tag">Read</span><span class="target">src/lib/money.ts</span><span class="detail">42 lines</span><span class="state"><span class="dot dot-ok" aria-hidden="true"></span>Done</span></summary>
+                </details>
+                <details class="tool ok" role="listitem">
+                  <summary><span class="tag">Edit</span><span class="target">src/invoices/export/csv.ts</span><span class="detail"><span class="add">+58</span> <span class="del">−0</span> · new file</span><span class="state"><span class="dot dot-ok" aria-hidden="true"></span>Done</span></summary>
+                </details>
+                <details class="tool run" role="listitem" open>
+                  <summary><span class="tag">Shell</span><span class="target">pnpm vitest run src/invoices</span><span class="detail">6.2 s</span><span class="state"><span class="dot dot-warn" aria-hidden="true"></span>Running</span></summary>
+                  <div class="tool-body"><pre class="term"><span class="p">~/code/ledger $</span> pnpm vitest run src/invoices
+  ok export/pdf.spec.ts  (9 tests) 212ms
+  ok export/csv.spec.ts  (6 tests) 88ms
+ · totals.spec.ts      running…</pre></div>
+                </details>
+              </div>
+
+              <p>The CSV serializer reuses <code>mapLineItems()</code>, so rounding is identical to the PDF path. Both export specs pass; I am waiting on the totals suite before adding the toolbar button<span class="caret" aria-label="streaming"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="col">
+            <div class="composer-box">
+              <label for="prompt" class="label" style="position:absolute;left:-9999px">Message</label>
+              <textarea id="prompt" placeholder="Reply, or describe the next change…"></textarea>
+              <div class="composer-bar">
+                <span class="ctx"><span>@ attach file</span><span>/ commands</span></span>
+                <span class="spacer"></span>
+                <span class="hint">Enter to send · Shift+Enter for newline</span>
+                <button class="btn btn-sm" type="button" aria-label="Stop generating"><span class="stop-sq" aria-hidden="true"></span>Stop</button>
+                <button class="btn btn-primary btn-sm" type="button" disabled>Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 4 · PERMISSION ============================== -->
+<section class="screen" aria-labelledby="s4">
+  <h2 class="screen-label" id="s4">4 · Permission request <span>Shell command awaiting approval</span></h2>
+  <div class="artboard">
+    <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-name">Griphook</span><span class="crumb">/ <b>ledger</b> / feat/invoice-export</span></div>
+    <div class="scrim">
+      <div class="ghost" aria-hidden="true">
+        <div class="g-rail"><div class="g-line" style="width:60%"></div><div class="g-line"></div><div class="g-line" style="width:70%"></div><div class="g-line" style="width:50%"></div></div>
+        <div><div class="g-line" style="width:40%;margin-top:var(--s12)"></div><div class="g-line" style="width:70%"></div><div class="g-line" style="width:65%"></div><div class="g-line" style="width:55%"></div></div>
+      </div>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+        <div class="modal-head">
+          <span class="dot dot-warn" aria-hidden="true" style="margin-top:7px"></span>
+          <div><h3 id="pm-title">Run this shell command?</h3><p>The build agent paused and is waiting for your decision.</p></div>
+        </div>
+        <div class="modal-body">
+          <div class="cmd"><span class="p">$</span> pnpm prisma migrate reset --force</div>
+          <dl class="kv">
+            <dt>Working dir</dt><dd>~/code/ledger/packages/db</dd>
+            <dt>Reads</dt><dd>prisma/schema.prisma, .env.local</dd>
+            <dt>Affects</dt><dd>local Postgres · ledger_dev</dd>
+            <dt>Reason given</dt><dd style="font-family:var(--sans);font-size:13px">Re-seed so the CSV totals test has invoice fixtures.</dd>
+          </dl>
+          <p class="risk"><span class="tag">Risk</span><span><b>Drops and recreates the local database.</b> Data in ledger_dev cannot be recovered.</span></p>
+        </div>
+        <p class="scope">Always adds a rule: allow <code>pnpm prisma migrate *</code> in this project. You can revoke it in Settings.</p>
+        <div class="modal-foot">
+          <button class="btn btn-danger" type="button">Reject</button>
+          <span class="spacer"></span>
+          <button class="btn" type="button">Always</button>
+          <button class="btn btn-primary" type="button" autofocus>Once</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 5 · CHANGES ============================== -->
+<section class="screen" aria-labelledby="s5">
+  <h2 class="screen-label" id="s5">5 · Changes <span>Review what the agent edited</span></h2>
+  <div class="artboard">
+    <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-name">Griphook</span><span class="crumb">/ <b>ledger</b> / feat/invoice-export</span></div>
+    <div class="main" style="height:800px">
+      <div class="topbar">
+        <nav class="tabs" aria-label="Session views"><a class="tab" href="#">Conversation</a><a class="tab" href="#" aria-current="page">Changes<span class="count">4</span></a></nav>
+        <span class="spacer"></span>
+        <span class="meta"><span class="add mono">+94</span><span class="del mono">−11</span><span>against HEAD</span></span>
+      </div>
+      <div class="changes">
+        <div class="files">
+          <div class="files-head"><span>4 files</span><button class="btn btn-quiet btn-sm" type="button">Collapse all</button></div>
+          <a class="file" href="#" aria-current="true"><span class="st" title="Modified">M</span><span class="fn"><span>src/invoices/export/</span>index.ts</span><span class="n"><span class="add">+9</span> <span class="del">−4</span></span></a>
+          <a class="file" href="#"><span class="st" title="Added">A</span><span class="fn"><span>src/invoices/export/</span>csv.ts</span><span class="n"><span class="add">+58</span> <span class="del">−0</span></span></a>
+          <a class="file" href="#"><span class="st" title="Added">A</span><span class="fn"><span>src/invoices/export/</span>csv.spec.ts</span><span class="n"><span class="add">+21</span> <span class="del">−0</span></span></a>
+          <a class="file" href="#"><span class="st" title="Modified">M</span><span class="fn"><span>src/invoices/</span>Toolbar.tsx</span><span class="n"><span class="add">+6</span> <span class="del">−7</span></span></a>
+          <div class="files-foot"><button class="btn btn-sm" type="button">Revert all</button><button class="btn btn-primary btn-sm" type="button">Commit…</button></div>
+        </div>
+        <div class="diff-wrap">
+          <div class="diff-head">
+            <h3>src/invoices/export/index.ts</h3>
+            <div style="display:flex;gap:var(--s2)"><button class="btn btn-sm" type="button">Split view</button><button class="btn btn-sm" type="button">Revert file</button></div>
+          </div>
+          <table class="diff" aria-label="Diff for src/invoices/export/index.ts">
+            <tbody>
+              <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="sg"></td><td>@@ -1,18 +1,23 @@ export formats</td></tr>
+              <tr><td class="ln">1</td><td class="ln">1</td><td class="sg"> </td><td>import { mapLineItems } from "./mapping";</td></tr>
+              <tr><td class="ln">2</td><td class="ln">2</td><td class="sg"> </td><td>import { renderPdf } from "./pdf";</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">3</td><td class="sg">+</td><td>import { toCsv } from "./csv";</td></tr>
+              <tr><td class="ln">3</td><td class="ln">4</td><td class="sg"> </td><td></td></tr>
+              <tr class="d"><td class="ln">4</td><td class="ln"></td><td class="sg">−</td><td>export type ExportFormat = "pdf";</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">5</td><td class="sg">+</td><td>export type ExportFormat = "pdf" | "csv";</td></tr>
+              <tr><td class="ln">5</td><td class="ln">6</td><td class="sg"> </td><td></td></tr>
+              <tr><td class="ln">6</td><td class="ln">7</td><td class="sg"> </td><td>export async function exportInvoice(</td></tr>
+              <tr><td class="ln">7</td><td class="ln">8</td><td class="sg"> </td><td>  invoice: Invoice,</td></tr>
+              <tr><td class="ln">8</td><td class="ln">9</td><td class="sg"> </td><td>  format: ExportFormat,</td></tr>
+              <tr class="d"><td class="ln">9</td><td class="ln"></td><td class="sg">−</td><td>): Promise&lt;Uint8Array&gt; {</td></tr>
+              <tr class="d"><td class="ln">10</td><td class="ln"></td><td class="sg">−</td><td>  const rows = mapLineItems(invoice);</td></tr>
+              <tr class="d"><td class="ln">11</td><td class="ln"></td><td class="sg">−</td><td>  return renderPdf(invoice, rows);</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">10</td><td class="sg">+</td><td>): Promise&lt;Uint8Array | string&gt; {</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">11</td><td class="sg">+</td><td>  const rows = mapLineItems(invoice); // shared: keeps totals identical</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">12</td><td class="sg">+</td><td>  switch (format) {</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">13</td><td class="sg">+</td><td>    case "csv":</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">14</td><td class="sg">+</td><td>      return toCsv(invoice, rows);</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">15</td><td class="sg">+</td><td>    case "pdf":</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">16</td><td class="sg">+</td><td>      return renderPdf(invoice, rows);</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">17</td><td class="sg">+</td><td>  }</td></tr>
+              <tr class="d"><td class="ln">12</td><td class="ln"></td><td class="sg">−</td><td></td></tr>
+              <tr><td class="ln">13</td><td class="ln">18</td><td class="sg"> </td><td>}</td></tr>
+              <tr class="hunk"><td class="ln"></td><td class="ln"></td><td class="sg"></td><td>@@ -31,4 +36,4 @@ export function fileName(</td></tr>
+              <tr><td class="ln">31</td><td class="ln">36</td><td class="sg"> </td><td>  const stamp = invoice.issuedAt.toISOString().slice(0, 10);</td></tr>
+              <tr class="d"><td class="ln">32</td><td class="ln"></td><td class="sg">−</td><td>  return `invoice-${invoice.number}-${stamp}.pdf`;</td></tr>
+              <tr class="a"><td class="ln"></td><td class="ln">37</td><td class="sg">+</td><td>  return `invoice-${invoice.number}-${stamp}.${format}`;</td></tr>
+              <tr><td class="ln">33</td><td class="ln">38</td><td class="sg"> </td><td>}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 6 · SETTINGS ============================== -->
+<section class="screen" aria-labelledby="s6">
+  <h2 class="screen-label" id="s6">6 · Settings <span>Keys, permissions, theme</span></h2>
+  <div class="artboard">
+    <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-name">Griphook</span><span class="crumb">/ Settings</span></div>
+    <div class="settings">
+      <nav class="snav" aria-label="Settings sections">
+        <h2>Settings</h2>
+        <a href="#keys" aria-current="true">Providers &amp; keys</a>
+        <a href="#perms">Permissions</a>
+        <a href="#theme">Appearance</a>
+        <a href="#">Agents</a>
+        <a href="#">Keyboard</a>
+        <a href="#">About</a>
+      </nav>
+      <div class="scontent">
+        <div class="sgroup" id="keys">
+          <div class="sgroup-head"><div><h3>API keys</h3><p>Kept in the system keychain. Shown redacted.</p></div></div>
+          <div class="list keys">
+            <div class="row"><span class="name"><span class="dot dot-ok" aria-hidden="true"></span>Anthropic</span><span class="secret">sk-ant-••••••••••••4b06</span><span class="sm">Verified today</span><button class="btn btn-sm" type="button">Remove</button></div>
+            <div class="row"><span class="name"><span class="dot dot-ok" aria-hidden="true"></span>OpenRouter</span><span class="secret">sk-or-v1-••••••••••••91ac</span><span class="sm">Verified 3 Dec</span><button class="btn btn-sm" type="button">Remove</button></div>
+            <div class="row"><span class="name"><span class="dot dot-err" aria-hidden="true"></span>OpenAI</span><span class="secret">sk-proj-••••••••••••e7d0</span><span class="sm" style="color:var(--err)">Rejected (401)</span><button class="btn btn-sm" type="button">Replace</button></div>
+            <form class="add-row">
+              <div class="select-wrap"><label for="np" style="position:absolute;left:-9999px">Provider</label><select id="np" class="select"><option>Choose provider</option><option>Google</option><option>Mistral</option></select></div>
+              <label for="nk" style="position:absolute;left:-9999px">New key</label><input id="nk" class="input mono" type="password" placeholder="Paste key">
+              <button class="btn btn-sm" type="button" style="height:32px">Add key</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="sgroup" id="perms">
+          <div class="sgroup-head"><div><h3>Granted permissions</h3><p>Rules created with Always. Anything else asks each time.</p></div><button class="btn btn-sm" type="button">Revoke all</button></div>
+          <div class="list perms">
+            <div class="row"><code>pnpm prisma migrate *</code><span class="sm">ledger</span><span class="sm">Granted today</span><button class="btn btn-sm btn-danger" type="button">Revoke</button></div>
+            <div class="row"><code>pnpm vitest *</code><span class="sm">ledger</span><span class="sm">5 Dec</span><button class="btn btn-sm btn-danger" type="button">Revoke</button></div>
+            <div class="row"><code>edit src/**</code><span class="sm">griphook-agent</span><span class="sm">28 Nov</span><button class="btn btn-sm btn-danger" type="button">Revoke</button></div>
+            <div class="row"><code>git status, git diff</code><span class="sm">All projects</span><span class="sm">From OpenCode config</span><button class="btn btn-sm btn-danger" type="button">Revoke</button></div>
+          </div>
+        </div>
+
+        <div class="sgroup" id="theme">
+          <div class="sgroup-head"><div><h3>Theme</h3><p>Applies to every window.</p></div></div>
+          <div class="themes" role="radiogroup" aria-label="Theme">
+            <div class="theme-opt"><input type="radio" name="th" id="th-l" checked><label for="th-l"><div class="swatch l"><i></i></div><span class="t">Light <span class="check">Selected</span></span></label></div>
+            <div class="theme-opt"><input type="radio" name="th" id="th-d"><label for="th-d"><div class="swatch d"><i></i></div><span class="t">Dark</span></label></div>
+            <div class="theme-opt"><input type="radio" name="th" id="th-s"><label for="th-s"><div class="swatch s"><i></i></div><span class="t">Match system</span></label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 7 · DARK SESSION ============================== -->
+<section class="screen" aria-labelledby="s7">
+  <h2 class="screen-label" id="s7">7 · Session, dark theme</h2>
+  <div class="artboard theme-dark" style="border-color:#2D2C28">
+    <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-name">Griphook</span><span class="crumb">/ <b>ledger</b> / feat/invoice-export</span></div>
+    <div class="app">
+      <aside class="rail" aria-label="Sessions and agent">
+        <div class="rail-sec sessions">
+          <div class="rail-title"><span>Sessions</span><button class="btn btn-quiet btn-sm" type="button">New</button></div>
+          <nav>
+            <a class="sess" href="#" aria-current="page"><div class="sess-t"><span class="dot dot-warn" aria-hidden="true"></span>CSV export for invoices</div><div class="sess-m">Running · 4 files changed</div></a>
+            <a class="sess" href="#"><div class="sess-t"><span class="dot dot-idle" aria-hidden="true"></span>Flaky date test in tax.spec</div><div class="sess-m">Done · 2 hours ago</div></a>
+            <a class="sess" href="#"><div class="sess-t"><span class="dot dot-idle" aria-hidden="true"></span>Rename Customer to Account</div><div class="sess-m">Done · Yesterday</div></a>
+            <a class="sess" href="#"><div class="sess-t"><span class="dot dot-idle" aria-hidden="true"></span>Explain the ledger reconciler</div><div class="sess-m">Done · Mon</div></a>
+          </nav>
+        </div>
+        <div class="rail-sec">
+          <div class="pick"><label class="label" for="agent-d">Agent</label><div class="select-wrap"><select id="agent-d" class="select"><option>build</option></select></div><span class="pick-desc">Can edit files and run commands with approval.</span></div>
+          <div class="pick"><label class="label" for="model-d">Model</label><div class="select-wrap"><select id="model-d" class="select"><option>Claude Sonnet · Anthropic</option></select></div></div>
+        </div>
+        <div class="rail-sec rail-foot"><span>Context 38% used</span><span>Tokens 61k</span></div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <nav class="tabs" aria-label="Session views"><a class="tab" href="#" aria-current="page">Conversation</a><a class="tab" href="#">Changes<span class="count">4</span></a></nav>
+          <span class="spacer"></span><span class="meta"><span>build · Claude Sonnet</span><span class="kbd">Cmd K</span></span>
+        </div>
+        <div class="convo">
+          <div class="col">
+            <div class="msg msg-user"><div class="who">You <span class="muted">· 17:52</span></div><div class="bubble"><p>Add a CSV export to the invoices page. Reuse the existing money formatter, and make sure totals still match the PDF export. Run the invoice tests when you are done.</p></div></div>
+            <div class="msg">
+              <div class="who">build <span class="muted">· Claude Sonnet</span></div>
+              <p>I will add a <code>toCsv</code> serializer next to the PDF one so both share the same line-item mapping, then wire a button into the invoices toolbar.</p>
+              <div class="timeline" role="list" aria-label="Tool activity">
+                <div class="timeline-head"><span>Tool activity · 4 calls</span><span>1 running</span></div>
+                <details class="tool ok" role="listitem"><summary><span class="tag">Read</span><span class="target">src/invoices/export/pdf.ts</span><span class="detail">148 lines</span><span class="state"><span class="dot dot-ok" aria-hidden="true"></span>Done</span></summary></details>
+                <details class="tool ok" role="listitem"><summary><span class="tag">Read</span><span class="target">src/lib/money.ts</span><span class="detail">42 lines</span><span class="state"><span class="dot dot-ok" aria-hidden="true"></span>Done</span></summary></details>
+                <details class="tool ok" role="listitem"><summary><span class="tag">Edit</span><span class="target">src/invoices/export/csv.ts</span><span class="detail"><span class="add">+58</span> <span class="del">−0</span> · new file</span><span class="state"><span class="dot dot-ok" aria-hidden="true"></span>Done</span></summary></details>
+                <details class="tool run" role="listitem" open><summary><span class="tag">Shell</span><span class="target">pnpm vitest run src/invoices</span><span class="detail">6.2 s</span><span class="state"><span class="dot dot-warn" aria-hidden="true"></span>Running</span></summary>
+                  <div class="tool-body"><pre class="term"><span class="p">~/code/ledger $</span> pnpm vitest run src/invoices
+  ok export/pdf.spec.ts  (9 tests) 212ms
+  ok export/csv.spec.ts  (6 tests) 88ms
+ · totals.spec.ts      running…</pre></div></details>
+              </div>
+              <p>The CSV serializer reuses <code>mapLineItems()</code>, so rounding is identical to the PDF path. Both export specs pass; I am waiting on the totals suite before adding the toolbar button<span class="caret" aria-label="streaming"></span></p>
+            </div>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="col">
+            <div class="composer-box">
+              <label for="prompt-d" class="label" style="position:absolute;left:-9999px">Message</label>
+              <textarea id="prompt-d" placeholder="Reply, or describe the next change…"></textarea>
+              <div class="composer-bar">
+                <span class="ctx"><span>@ attach file</span><span>/ commands</span></span><span class="spacer"></span>
+                <span class="hint">Enter to send · Shift+Enter for newline</span>
+                <button class="btn btn-sm" type="button" aria-label="Stop generating"><span class="stop-sq" aria-hidden="true"></span>Stop</button>
+                <button class="btn btn-primary btn-sm" type="button" disabled>Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

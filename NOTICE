@@ -1,0 +1,20 @@
+Griphook
+Copyright (c) 2026 Griphook. All rights reserved.
+
+This repository contains original Griphook code only. It does not contain,
+vendor, or link any third-party AI-agent source code.
+
+The application fetches the external `opencode` CLI binary at setup time from
+the official opencode distribution. That binary is a separate work distributed
+under its own MIT license. `pnpm fetch-engine` copies the engine's LICENSE into
+resources/licenses/ (using the upstream release tag if the archive omits it).
+The binary is stored in resources/bin/ and is gitignored; it is never committed
+to this repository.
+
+Third-party build and runtime dependencies installed through pnpm retain their
+own licenses in node_modules/ and are not relicensed by this notice.
+
+The renderer bundles the Geist and Geist Mono typefaces under src/renderer/fonts/.
+Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font),
+licensed under the SIL Open Font License, Version 1.1. The full license text is
+included at src/renderer/fonts/OFL.txt.

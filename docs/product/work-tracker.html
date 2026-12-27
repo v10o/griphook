@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Griphook completed work</title>
+<style>
+  :root {
+    --bg: #0e0e0d;
+    --chrome: #121211;
+    --surface: #181817;
+    --raised: #1f1f1d;
+    --hover: #232321;
+    --active: #2a2a27;
+    --line: #262624;
+    --line-2: #34332f;
+    --ink: #edebe6;
+    --ink-2: #b8b5ad;
+    --ink-3: #8a877f;
+    --ink-4: #6b6862;
+    --accent: #e07a45;
+    --ok: #86b07e;
+    --ok-bg: #1b2a1f;
+    --warn: #d9a75a;
+    --warn-bg: #2a2316;
+    --err: #d97a6c;
+    --err-bg: #2a1917;
+    --info: #8fa8d8;
+    --info-bg: #1a2230;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r1: 2px;
+    --r2: 3px;
+    --r3: 4px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  body { padding-bottom: 64px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: #f2b08c; }
+  button, input, select { font: inherit; }
+  .wrap { width: min(1440px, calc(100% - 48px)); margin: 0 auto; }
+  .page-head {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #141413, var(--bg));
+    padding: 42px 0 28px;
+    margin-bottom: 26px;
+  }
+  .eyebrow {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    font-weight: 600;
+  }
+  .lede { max-width: 920px; margin: 12px 0 0; color: var(--ink-2); font-size: 15px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    color: var(--ink-3);
+    font-size: 12.5px;
+  }
+  .meta a { color: var(--ink-2); }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat {
+    border: 1px solid var(--line);
+    border-radius: var(--r3);
+    background: var(--surface);
+    padding: 14px 15px;
+  }
+  .stat-label {
+    color: var(--ink-3);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .stat-value {
+    display: block;
+    margin-top: 6px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+  .stat-sub { margin-top: 5px; color: var(--ink-4); font-size: 11.5px; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 0 0 20px;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .legend .v { background: var(--ok); }
+  .legend .b { background: var(--info); }
+  .legend .g { background: var(--warn); }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .search {
+    flex: 1 1 220px;
+    min-width: 180px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r1);
+    background: var(--surface);
+    color: var(--ink);
+    outline: none;
+  }
+  .search::placeholder { color: var(--ink-4); }
+  .search:focus { border-color: var(--accent); }
+  .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    background: var(--chrome);
+  }
+  .segmented button {
+    height: 26px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: var(--r1);
+    background: none;
+    color: var(--ink-3);
+    font-size: 11.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .segmented button:hover { background: var(--hover); color: var(--ink-2); }
+  .segmented button[aria-pressed="true"] { background: var(--active); color: var(--ink); }
+  .segmented button:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--r1);
+    color: var(--ink-2);
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .toggle input { accent-color: var(--accent); }
+  .result-count { margin: 0 0 16px; color: var(--ink-3); font-size: 12px; }
+  .area { margin: 0 0 30px; }
+  .area-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .area-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .area-head .area-code {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .area-head .area-counts { margin-left: auto; color: var(--ink-3); font-size: 11.5px; }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+  .work {
+    border: 1px solid var(--line);
+    border-radius: var(--r3);
+    background: var(--surface);
+    padding: 14px 15px;
+    min-width: 0;
+  }
+  .work[data-status="verified"] { border-color: #26352a; }
+  .work[data-status="built"] { border-color: #263042; }
+  .work[data-status="gap"] { border-color: #3a3220; background: #171512; }
+  .work-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .work-id { color: var(--ink-3); font-family: var(--mono); font-size: 11px; font-weight: 600; }
+  .work h3 { margin: 0 0 7px; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 20px;
+    padding: 0 7px;
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .pill.status-verified { border-color: #2c4030; background: var(--ok-bg); color: var(--ok); }
+  .pill.status-built { border-color: #2a3648; background: var(--info-bg); color: var(--info); }
+  .pill.status-gap { border-color: #4a3a20; background: var(--warn-bg); color: var(--warn); }
+  .pill.latest { border-color: #4a3022; background: transparent; color: var(--accent); }
+  .pill.latest::before { display: none; }
+  .pill.latest::after { content: "◆"; font-size: 8px; }
+  .summary { margin: 0 0 9px; color: var(--ink-2); font-size: 12.5px; }
+  .evidence {
+    margin: 0 0 10px;
+    padding: 8px 9px;
+    border-left: 2px solid var(--line-2);
+    background: var(--chrome);
+    color: var(--ink-2);
+    font-size: 11.5px;
+  }
+  .work[data-status="verified"] .evidence { border-left-color: var(--ok); }
+  .work[data-status="built"] .evidence { border-left-color: var(--info); }
+  .work[data-status="gap"] .evidence { border-left-color: var(--warn); }
+  .files { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--r1);
+    background: var(--chrome);
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--line-2); }
+  .empty { color: var(--ink-3); font-size: 12px; padding: 8px 0; }
+  .foot {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 12.5px;
+  }
+  .foot h2 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .foot p { margin: 6px 0; max-width: 900px; }
+  .foot code { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 24px); }
+    .work-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Griphook · delivery log</p>
+    <h1>Completed work</h1>
+    <p class="lede">
+      A tracker of what is actually in the repository, grouped by area. <b>Verified</b> means
+      exercised in the running app (or against the real engine/scanner) and backed by the
+      gates; <b>Built</b> means implemented with typecheck, lint, tests and build green but not
+      re-exercised by hand in the latest cycle. Remaining gaps are listed separately at the
+      bottom.
+    </p>
+    <div class="meta">
+      <span>Updated 2026-12-18</span>
+      <a href="tracking-board.html">59-story board</a>
+      <a href="fanout-implementation-plan.md">Fanout plan</a>
+      <a href="v2-implementation-plan.md">v2 plan</a>
+      <a href="../design/approved-v2.md">Design</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Completed work summary" id="summaryCards"></section>
+  <p class="legend" aria-label="Status legend">
+    <span><i class="v"></i> Verified — live check + gates</span>
+    <span><i class="b"></i> Built — implemented, gates green</span>
+    <span><i class="g"></i> Gap — not done yet</span>
+  </p>
+
+  <section class="toolbar" aria-label="Filters">
+    <label for="search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search completed work</label>
+    <input class="search" id="search" type="search" placeholder="Search completed work…" autocomplete="off">
+    <div class="segmented" id="statusFilters" role="group" aria-label="Status"></div>
+    <label class="toggle">
+      <input type="checkbox" id="latestOnly"> Latest cycle only
+    </label>
+    <button class="toggle" id="reset" type="button" style="border-color:transparent;background:none;color:var(--ink-3)">Reset</button>
+  </section>
+
+  <p class="result-count" id="resultCount" aria-live="polite"></p>
+  <div id="areas"></div>
+
+  <section id="gaps" aria-label="Remaining gaps"></section>
+
+  <footer class="foot">
+    <h2>How to update this tracker</h2>
+    <p>
+      Completed work lives in the <code>WORK</code> array in this file; remaining work lives in
+      <code>GAPS</code>. Use <code>status: "verified" | "built"</code> and keep the evidence line
+      concrete (command, test file, or manual check). Add a file chip for the main entry point.
+      Mark an item <b>verified</b> only after exercising it in the app and seeing the gates pass.
+    </p>
+    <p>
+      This is a delivery log, not the acceptance board. Story-level status still comes from
+      <a href="tracking-board.html">tracking-board.html</a>.
+    </p>
+  </footer>
+</main>
+
+<script>
+const AREAS = {
+  security: { code: "SEC", label: "Security scanner (ai-sast)" },
+  fanout: { code: "FAN", label: "Fanout" },
+  chat: { code: "CHAT", label: "Chat and sessions" },
+  shell: { code: "SHELL", label: "Shell and panels" },
+  platform: { code: "PLAT", label: "Engine and platform" },
+  qa: { code: "QA", label: "Engineering and QA" },
+};
+
+const WORK = [
+  // Security -----------------------------------------------------------------
+  {
+    id: "SEC-01", area: "security", status: "verified", latest: true,
+    title: "ai-sast sidecar and scanner detection",
+    summary: "Supervises `ai-sast rpc` over NDJSON stdio, resolves the binary from AI_SAST_BIN, the bundled resource or PATH, probes its version, and reports a setup state (Windows unsupported).",
+    evidence: "Live detection of ai-sast 0.1.0; sidecar exits with the app; production build passes.",
+    files: [["security/service.ts", "../../src/main/security/service.ts"], ["security-types.ts", "../../src/shared/security-types.ts"], ["security/ipc.ts", "../../src/main/security/ipc.ts"]],
+  },
+  {
+    id: "SEC-02", area: "security", status: "verified", latest: true,
+    title: "Local-only consent policy",
+    summary: "One shared policy decides when source code may leave the machine. Cloud `:cloud` models and non-local servers require the explicit consent checkbox; main re-validates every request.",
+    evidence: "tests/unit/security-policy.test.ts; live cloud-model gating disables Scan until consent.",
+    files: [["security-policy.ts", "../../src/shared/security-policy.ts"], ["security-config.ts", "../../src/renderer/security-config.ts"]],
+  },
+  {
+    id: "SEC-03", area: "security", status: "verified", latest: true,
+    title: "Scan lifecycle, progress and cancel",
+    summary: "Start and cancel scans, stream status/progress/token/finding events, clear partial results on cancel, and handle cancel-before-start without losing the request.",
+    evidence: "Live scans against local Ollama; immediate and mid-scan cancel both end with the friendly notice; reports are stored only on completion.",
+    files: [["service.ts", "../../src/main/security/service.ts"], ["app-store.ts", "../../src/renderer/store/app-store.ts"]],
+  },
+  {
+    id: "SEC-04", area: "security", status: "verified", latest: true,
+    title: "Findings UI and fix handoff",
+    summary: "Severity filters and a detail pane with code excerpt, explanation, data flow and suggested fix. Fix in chat opens a new session carrying the finding; Open file and Copy fix are wired.",
+    evidence: "Live fix-in-chat created a chat with the finding context; detail pane checked against real ai-sast findings.",
+    files: [["views/security.tsx", "../../src/renderer/views/security.tsx"], ["app-store.ts", "../../src/renderer/store/app-store.ts"]],
+  },
+  {
+    id: "SEC-05", area: "security", status: "verified", latest: true,
+    title: "Rescan a finding",
+    summary: "Re-scans only the finding's file, clears the old diff filter, and compares by rule id and file: reports the new line when still present, or that it is no longer reported. A deleted file counts as resolved.",
+    evidence: "Live: still reported → edit out eval → no longer reported; deleted-file path handled.",
+    files: [["app-store.ts", "../../src/renderer/store/app-store.ts"], ["views/security.tsx", "../../src/renderer/views/security.tsx"]],
+  },
+  {
+    id: "SEC-06", area: "security", status: "verified", latest: true,
+    title: "Directory and file scan scope",
+    summary: "Only scan a project-relative directory or file. Main rejects `..` and symlink escapes, rewrites finding paths back to project-relative, and reports a file scope as one file. Limitation: ai-sast only scans directories, so a file scope scans its folder and filters.",
+    evidence: "Live src (2 files), src/api.js (1 of 1), ../etc rejected, missing path reported; header reads Scan scope.",
+    files: [["service.ts", "../../src/main/security/service.ts"], ["security-types.ts", "../../src/shared/security-types.ts"]],
+  },
+  {
+    id: "SEC-07", area: "security", status: "verified", latest: true,
+    title: "Diff-scoped scans",
+    summary: "An optional git ref passes diff_base and limits findings to lines added since that ref. The UI states that ai-sast compares against HEAD, so uncommitted edits are not included.",
+    evidence: "Live: diff scan reported 1 finding, full scan reported 2 on the same demo repo.",
+    files: [["service.ts", "../../src/main/security/service.ts"], ["views/security.tsx", "../../src/renderer/views/security.tsx"]],
+  },
+  {
+    id: "SEC-08", area: "security", status: "verified", latest: true,
+    title: "Model discovery and connection test",
+    summary: "Reads model names from Ollama `/api/tags` or an OpenAI-compatible `/models`, only queries local servers without consent, offers Refresh and Test model.",
+    evidence: "Live: 17 Ollama models listed; Test model returned the Ollama/model status line.",
+    files: [["service.ts", "../../src/main/security/service.ts"], ["views/security.tsx", "../../src/renderer/views/security.tsx"]],
+  },
+  {
+    id: "SEC-09", area: "security", status: "built", latest: true,
+    title: "Project rules editor",
+    summary: "Create, edit and save `<project>/ai-sast-rules.md`, show ready/pending/failed per rule, and compile. Scans use the file automatically; Semgrep is gated in the UI, and compile failures return to the UI without a handler-error stack.",
+    evidence: "Live create/save/status and the Semgrep-missing error path. Successful compile still needs Semgrep installed.",
+    files: [["views/security.tsx", "../../src/renderer/views/security.tsx"], ["security/service.ts", "../../src/main/security/service.ts"]],
+  },
+  {
+    id: "SEC-10", area: "security", status: "verified", latest: true,
+    title: "Embedded full report",
+    summary: "The saved scan is served on localhost and rendered in a full-height iframe inside Security, with a Back to findings action. CSP only allows localhost frames.",
+    evidence: "Live: ai-sast report UI loaded inside the Security screen; Back restored the findings view.",
+    files: [["views/security.tsx", "../../src/renderer/views/security.tsx"], ["index.html", "../../src/renderer/index.html"]],
+  },
+  {
+    id: "SEC-11", area: "security", status: "verified", latest: true,
+    title: "History, exports and scan evidence",
+    summary: "MD/JSON/SARIF exports, reloadable history, 0600 reports under userData/security, clearer files-scanned stats, and a per-file list showing clean/reviewed/finding counts.",
+    evidence: "Live export text, history reload and files-scanned list against real scans.",
+    files: [["service.ts", "../../src/main/security/service.ts"], ["views/security.tsx", "../../src/renderer/views/security.tsx"]],
+  },
+
+  // Fanout -------------------------------------------------------------------
+  {
+    id: "FAN-01", area: "fanout", status: "built",
+    title: "Planning and plan validation",
+    summary: "A real engine lead session writes a strict JSON plan with FANOUT_PLAN_MARKER; validation rejects cycles, a missing/non-final LEAD and bad parallelism, with one JSON repair round and a local fallback.",
+    evidence: "unit tests for plan validation and the lead planner; planning runs behind an immediate placeholder so the run board opens.",
+    files: [["fanout/planner.ts", "../../src/main/fanout/planner.ts"], ["fanout-plan.ts", "../../src/shared/fanout-plan.ts"], ["fanout-plan.test.ts", "../../tests/unit/fanout-plan.test.ts"]],
+  },
+  {
+    id: "FAN-02", area: "fanout", status: "built",
+    title: "Approval, preflight and worktrees",
+    summary: "Preflight checks the repo, creates `fo/integration` and one task worktree per role, and rolls all branches/worktrees back if any step fails.",
+    evidence: "Fanout service and real-git runtime tests.",
+    files: [["fanout/service.ts", "../../src/main/fanout/service.ts"], ["fanout/git.ts", "../../src/main/fanout/git.ts"]],
+  },
+  {
+    id: "FAN-03", area: "fanout", status: "built",
+    title: "Autonomous worker runtime",
+    summary: "Workers are real engine sessions in worktrees; the runtime schedules by dependency, enforces the 1–8 parallel cap, serializes overlapping scopes, routes permissions/forms to the inbox, reuses decisions and tracks token budgets.",
+    evidence: "Runtime tests cover steps, dependencies, scopes, scheduling and inbox handling.",
+    files: [["fanout/runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout-run.ts", "../../src/shared/fanout-run.ts"], ["fanout-runtime.test.ts", "../../tests/unit/fanout-runtime.test.ts"]],
+  },
+  {
+    id: "FAN-04", area: "fanout", status: "built",
+    title: "Handoff verification and recovery",
+    summary: "Before accepting a handoff, the runtime checks git status against the task scope and runs the detected Test script. The first failure returns to the same session; a second raises Retry/Allow files/Skip/Stop, with commits on acceptance.",
+    evidence: "real-git tests for scope checks, commits and recovery paths.",
+    files: [["fanout/runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout/command.ts", "../../src/main/fanout/command.ts"]],
+  },
+  {
+    id: "FAN-05", area: "fanout", status: "built",
+    title: "Integration, checks and final merge",
+    summary: "After all lanes, integration rebases, merges task branches in plan order, records overlap cards, runs detected checks, then performs the final local merge and cleans up worktrees/branches.",
+    evidence: "Integration logic and real-git tests.",
+    files: [["fanout/runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout/git.ts", "../../src/main/fanout/git.ts"]],
+  },
+  {
+    id: "FAN-06", area: "fanout", status: "built",
+    title: "Pause, resume and relaunch recovery",
+    summary: "Runs persist pause/resume state; on relaunch a running fanout opens paused, Resume adopts the stored run, and failed runs offer Recover run. Pending permissions/forms are restored after a restart.",
+    evidence: "recovery and recovery-waiting tests in the fanout suite.",
+    files: [["fanout/runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout/service.ts", "../../src/main/fanout/service.ts"]],
+  },
+  {
+    id: "FAN-07", area: "fanout", status: "built",
+    title: "Run board and lane detail",
+    summary: "F1 plan editing, dependency map, inbox, keyed lane board, Overall panel, lead feed, sub-agent transcripts, steering, retry with notes, and model/autonomy changes.",
+    evidence: "Renderer plan tests; live use in earlier cycles.",
+    files: [["views/fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-plan.ts", "../../src/renderer/fanout-plan.ts"]],
+  },
+  {
+    id: "FAN-08", area: "fanout", status: "built",
+    title: "Summary, QA handover and reuse",
+    summary: "Per-session implementation recap and copyable QA handover in Markdown, a full report export, plan reuse into Planning, and Fanout defaults in Settings.",
+    evidence: "fanout-summary and fanout-report tests.",
+    files: [["views/fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-summary.ts", "../../src/shared/fanout-summary.ts"]],
+  },
+  {
+    id: "FAN-09", area: "fanout", status: "built",
+    title: "Planner chat isolation",
+    summary: "Reopening the lead chat from the run board re-applies read-only permissions and shows a banner, so planning does not execute worker work outside the run board.",
+    evidence: "READ_ONLY_PERMISSIONS and the planner chat banner.",
+    files: [["views/fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["engine-types.ts", "../../src/shared/engine-types.ts"]],
+  },
+
+  // Chat ---------------------------------------------------------------------
+  {
+    id: "CHAT-01", area: "chat", status: "built",
+    title: "Session-first chat model",
+    summary: "Sessions own their directory, run concurrently and switch without stopping; history, mergeHistory and resumed-session subscriptions preserve a turn across chat switches.",
+    evidence: "session-stream and session tests.",
+    files: [["session-stream.ts", "../../src/renderer/session-stream.ts"], ["store/app-store.ts", "../../src/renderer/store/app-store.ts"]],
+  },
+  {
+    id: "CHAT-02", area: "chat", status: "built",
+    title: "Slash commands and skills",
+    summary: "Project commands from the engine plus app built-ins, including `/security`; global/built-in/project skills open a type-to-filter picker and activate in the session header.",
+    evidence: "slash, skills and command routing; live picker checks.",
+    files: [["slash.ts", "../../src/renderer/slash.ts"], ["skills.ts", "../../src/renderer/skills.ts"]],
+  },
+  {
+    id: "CHAT-03", area: "chat", status: "built",
+    title: "Permissions, questions and errors",
+    summary: "Multiple permission requests queue instead of overwriting, form questions can be answered with a note, and errors carry an endsTurn flag so a refused steer does not clear a live turn.",
+    evidence: "queue, permission-context and session-stream tests.",
+    files: [["session-stream.ts", "../../src/renderer/session-stream.ts"], ["components/permission-dialog.tsx", "../../src/renderer/components/permission-dialog.tsx"]],
+  },
+  {
+    id: "CHAT-04", area: "chat", status: "built",
+    title: "Message folding and tool activity",
+    summary: "Assistant steps fold into one turn with a single header, combined Reasoning block and one Tool activity card; file links open in the editor.",
+    evidence: "message-turns and file-links tests.",
+    files: [["message-turns.ts", "../../src/renderer/message-turns.ts"], ["components/message-row.tsx", "../../src/renderer/components/message-row.tsx"]],
+  },
+  {
+    id: "CHAT-05", area: "chat", status: "built",
+    title: "Image paste attachments",
+    summary: "Pasting an image in either composer sends bytes over IPC and writes a 0600 file under userData/pasted; the returned absolute path joins the attachment chips.",
+    evidence: "system.savePastedImage and attachment handling.",
+    files: [["system/ipc.ts", "../../src/main/system/ipc.ts"], ["components/composer.tsx", "../../src/renderer/components/composer.tsx"]],
+  },
+  {
+    id: "CHAT-06", area: "chat", status: "verified", latest: true,
+    title: "Working indicator above the input",
+    summary: "The only spinning hook in a chat turn now sits in the working row above the composer. It shows the plan step or a live tail of the turn's reasoning; transcript marks are static and the session chip uses a dot.",
+    evidence: "Live fake-engine runs with and without a plan; queue/working-row tests; hint position measured with no overlap.",
+    files: [["components/queue-strip.tsx", "../../src/renderer/components/queue-strip.tsx"], ["queue.ts", "../../src/renderer/queue.ts"], ["components/status-chip.tsx", "../../src/renderer/components/status-chip.tsx"]],
+  },
+  {
+    id: "CHAT-07", area: "chat", status: "verified", latest: true,
+    title: "Composer footer layout",
+    summary: "While a turn runs, the shortcut hint moves to its own full-width line below the controls and Stop/Steer/Queue buttons, so it cannot overlap them; idle keeps the inline hint.",
+    evidence: "Bounding boxes checked in the running app: hint on its own row, zero overlap.",
+    files: [["components/composer.tsx", "../../src/renderer/components/composer.tsx"], ["styles.css", "../../src/renderer/styles.css"]],
+  },
+  {
+    id: "CHAT-08", area: "chat", status: "built",
+    title: "Automatic model selection",
+    summary: "AUTOMATIC_MODEL is renderer-only; before a new turn the store classifies the prompt and sets a real engine model. The placeholder never reaches the engine.",
+    evidence: "auto-model tests.",
+    files: [["auto-model.ts", "../../src/renderer/auto-model.ts"], ["auto-model.test.ts", "../../tests/unit/auto-model.test.ts"]],
+  },
+  {
+    id: "CHAT-09", area: "chat", status: "built",
+    title: "Home and welcome behaviour",
+    summary: "New sessions, opening a project and leaving fanout return to the welcome screen; project selection keeps the codebase and starter prompts visible.",
+    evidence: "home-hint and navigation tests; live home checks.",
+    files: [["views/home.tsx", "../../src/renderer/views/home.tsx"], ["home-hint.ts", "../../src/renderer/home-hint.ts"]],
+  },
+  {
+    id: "CHAT-10", area: "chat", status: "built",
+    title: "Working-tree Changes tab",
+    summary: "The Changes tab and environment panel read the whole git working tree (tracked modifications plus untracked), with revert, commit, per-file diffs and Preview in the Browser tab.",
+    evidence: "changes and commit tests.",
+    files: [["views/changes.tsx", "../../src/renderer/views/changes.tsx"], ["changes.ts", "../../src/renderer/changes.ts"]],
+  },
+  {
+    id: "CHAT-11", area: "chat", status: "built",
+    title: "Session header and search",
+    summary: "Breadcrumb, inline rename, live status chip, Conversation/Changes tabs, active skill chips, remembered panel state, and Ctrl/Cmd+K search across projects, chats, files and settings.",
+    evidence: "search and session-list tests.",
+    files: [["views/session.tsx", "../../src/renderer/views/session.tsx"], ["components/search-palette.tsx", "../../src/renderer/components/search-palette.tsx"]],
+  },
+
+  // Shell --------------------------------------------------------------------
+  {
+    id: "SHELL-01", area: "shell", status: "built",
+    title: "Frameless titlebar and menus",
+    summary: "Custom titlebar with history arrows, File/Edit/View/Window/Help menus, window controls and native accelerators, with drag regions and no-drag controls.",
+    evidence: "menu-template tests; live titlebar checks.",
+    files: [["components/header.tsx", "../../src/renderer/components/header.tsx"], ["menu-template.ts", "../../src/main/menu-template.ts"]],
+  },
+  {
+    id: "SHELL-02", area: "shell", status: "built",
+    title: "Independent rail and panel controls",
+    summary: "The left rail and right panel have separate toggles, hide handles and persisted state; the panel width is drag-resizable and clamped.",
+    evidence: "panel-width tests; live handles and resizer checks.",
+    files: [["views/shell.tsx", "../../src/renderer/views/shell.tsx"], ["panel-width.ts", "../../src/renderer/panel-width.ts"]],
+  },
+  {
+    id: "SHELL-03", area: "shell", status: "built",
+    title: "Environment, Browser and Terminal tabs",
+    summary: "The right panel keeps Environment always available and adds optional Browser and Terminal tabs via a + menu; each tab closes independently and both open states persist.",
+    evidence: "browser and terminal tests; live tab checks.",
+    files: [["components/environment-panel.tsx", "../../src/renderer/components/environment-panel.tsx"], ["components/terminal-panel.tsx", "../../src/renderer/components/terminal-panel.tsx"]],
+  },
+  {
+    id: "SHELL-04", area: "shell", status: "built",
+    title: "Native embedded browser",
+    summary: "A sandboxed WebContentsView with its own persistent partition, address resolution limited to http(s)/loopback and project files, and bounds scaled by the host zoom factor.",
+    evidence: "browser-navigation and browser-bounds tests.",
+    files: [["browser/browser-controller.ts", "../../src/main/browser/browser-controller.ts"], ["browser/navigation.ts", "../../src/main/browser/navigation.ts"]],
+  },
+  {
+    id: "SHELL-05", area: "shell", status: "built",
+    title: "Persistent Terminal tab",
+    summary: "xterm.js over an engine-hosted PTY, reattached after hiding/switching tabs with a replay buffer, mirrored by the fake engine.",
+    evidence: "terminal IPC and fake PTY; live terminal checks.",
+    files: [["terminal/ipc.ts", "../../src/main/terminal/ipc.ts"], ["components/terminal-panel.tsx", "../../src/renderer/components/terminal-panel.tsx"]],
+  },
+  {
+    id: "SHELL-06", area: "shell", status: "built",
+    title: "Dark theme and brand mark",
+    summary: "Near-black token palette, the three-hook logo in the titlebar/hero/assistant header, and fail/working states for the mark.",
+    evidence: "styles.css tokens; live theme checks.",
+    files: [["styles.css", "../../src/renderer/styles.css"], ["components/hook-mark.tsx", "../../src/renderer/components/hook-mark.tsx"]],
+  },
+  {
+    id: "SHELL-07", area: "shell", status: "built",
+    title: "Menus dismiss outside",
+    summary: "Dropdown menus and the autonomy picker close on an outside pointerdown, with a scrim behind open menus and add-tab popovers.",
+    evidence: "live pointer checks in an earlier cycle.",
+    files: [["components/header.tsx", "../../src/renderer/components/header.tsx"], ["components/environment-panel.tsx", "../../src/renderer/components/environment-panel.tsx"]],
+  },
+
+  // Platform -----------------------------------------------------------------
+  {
+    id: "PLAT-01", area: "platform", status: "built",
+    title: "Engine seam and fake mirror",
+    summary: "The UI depends only on the Engine interface; the OpenCode adapter and InMemoryEngine implement sessions, commands, skills, terminals, diffs and models. Fake mode mirrors every addition.",
+    evidence: "engine-lock, opencode-engine and in-memory-engine tests.",
+    files: [["engine/engine.ts", "../../src/main/engine/engine.ts"], ["engine/fake/in-memory-engine.ts", "../../src/main/engine/fake/in-memory-engine.ts"]],
+  },
+  {
+    id: "PLAT-02", area: "platform", status: "built",
+    title: "Service supervision",
+    summary: "The engine service manager starts `opencode serve --service`, polls health, restarts within a limit and keeps the service password in main only.",
+    evidence: "service manager tests and runtime resolution.",
+    files: [["service/service.ts", "../../src/main/service/service.ts"], ["service/runtime.ts", "../../src/main/service/runtime.ts"]],
+  },
+  {
+    id: "PLAT-03", area: "platform", status: "built",
+    title: "IPC guard and preload bridge",
+    summary: "Every handler goes through handleIpc, which rejects frames that are not the app renderer; contextIsolation, sandbox and no node integration remain on, and preload exposes the typed bridge.",
+    evidence: "ipc-guard and boundary tests.",
+    files: [["ipc-guard.ts", "../../src/main/ipc-guard.ts"], ["preload/index.ts", "../../src/preload/index.ts"]],
+  },
+  {
+    id: "PLAT-04", area: "platform", status: "built",
+    title: "Atomic local persistence",
+    summary: "Recent projects, settings, onboarding, fanout runs and security reports/history use temp-file-plus-rename writes with 0600 where appropriate.",
+    evidence: "project/settings/fanout store tests.",
+    files: [["project/project-service.ts", "../../src/main/project/project-service.ts"], ["fanout/store.ts", "../../src/main/fanout/store.ts"]],
+  },
+  {
+    id: "PLAT-05", area: "platform", status: "built",
+    title: "Credentials and onboarding gateways",
+    summary: "Credentials stay in the engine store with only masked summaries over IPC; onboarding writes the Griphook agent/config, and fake gateways swap in with the fake engine.",
+    evidence: "credentials and onboarding tests.",
+    files: [["credentials/gateway.ts", "../../src/main/credentials/gateway.ts"], ["onboarding/service.ts", "../../src/main/onboarding/service.ts"]],
+  },
+  {
+    id: "PLAT-06", area: "platform", status: "built",
+    title: "Build, packaging and engine pin",
+    summary: "electron-vite builds main/preload/renderer, packaging bundles main deps and maps engine/license resources, and the engine version/checksums are locked and tested.",
+    evidence: "build and packaging scripts; engine-lock tests.",
+    files: [["electron.vite.config.ts", "../../electron.vite.config.ts"], ["engine.lock.json", "../../src/main/engine/opencode/engine.lock.json"], ["engine-lock.test.ts", "../../tests/unit/engine-lock.test.ts"]],
+  },
+
+  // QA -----------------------------------------------------------------------
+  {
+    id: "QA-01", area: "qa", status: "verified",
+    title: "Unit suite and boundary guard",
+    summary: "58 test files / 452 tests cover the pure renderer modules, engine adapters, security policy/config, queue and fanout helpers. The import-boundary guard runs in lint and CI.",
+    evidence: "pnpm typecheck · pnpm lint · pnpm test (452 passed) · pnpm build.",
+    files: [["tests/unit", "../../tests/unit"], ["check-boundaries.ts", "../../scripts/check-boundaries.ts"]],
+  },
+  {
+    id: "QA-02", area: "qa", status: "built",
+    title: "Fake engine scenarios",
+    summary: "InMemoryEngine supports questions, permissions, failures, missing models, context limits, turn/stream timing, a no-plan working row, and fake credential/onboarding gateways.",
+    evidence: "fake-engine mode used for all recent UI verification.",
+    files: [["engine/fake/in-memory-engine.ts", "../../src/main/engine/fake/in-memory-engine.ts"]],
+  },
+  {
+    id: "QA-03", area: "qa", status: "built",
+    title: "Project documentation",
+    summary: "CLAUDE.md records the architecture, security rules and behavioural invariants; the 59-story board, Fanout delivery plan, implementation plans and design docs stay linked.",
+    evidence: "Docs updated alongside feature work.",
+    files: [["CLAUDE.md", "../../CLAUDE.md"], ["tracking-board.html", "tracking-board.html"], ["fanout-implementation-plan.md", "fanout-implementation-plan.md"]],
+  },
+];
+
+const GAPS = [
+  {
+    id: "GAP-01", area: "security", status: "gap",
+    title: "Security scanner follow-ups",
+    summary: "Semgrep is not installed on this machine, so a successful rules compile is still unverified. Baselines (suppress known findings), HTML/PDF export, API keys for keyed OpenAI-compatible servers, a binary path picker and a View → Security menu entry are not surfaced yet.",
+    evidence: "Rules compile currently stops at the Semgrep install error; the rest are unimplemented.",
+    files: [["views/security.tsx", "../../src/renderer/views/security.tsx"], ["security/service.ts", "../../src/main/security/service.ts"]],
+  },
+  {
+    id: "GAP-02", area: "fanout", status: "gap",
+    title: "Story acceptance and blocked connectors",
+    summary: "The 59-story board still shows 27 partials and 7 blocked items. L-702, L-703 and L-706 need a code-provider connector, identity layer and cloud runtime; L-820's pull-request path stays disabled until then.",
+    evidence: "See the story board for per-criterion gaps.",
+    files: [["tracking-board.html", "tracking-board.html"], ["stories-fanout.md", "stories-fanout.md"]],
+  },
+  {
+    id: "GAP-03", area: "fanout", status: "gap",
+    title: "Fanout hardening",
+    summary: "Three-way overlap views, role attribution in the combined diff, project-level Fanout settings, and a real-provider / large-repo soak test remain.",
+    evidence: "Not yet implemented.",
+    files: [["views/fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout/runtime.ts", "../../src/main/fanout/runtime.ts"]],
+  },
+  {
+    id: "GAP-04", area: "security", status: "gap",
+    title: "Single-file scan cost",
+    summary: "ai-sast only scans directories. A file scope currently scans the file's folder and filters, so tokens/time reflect the folder. A cheap single-file path would need an ai-sast capability or a scoped copy.",
+    evidence: "Known limitation documented in the scope hint and CLAUDE.md.",
+    files: [["service.ts", "../../src/main/security/service.ts"]],
+  },
+];
+
+const STATUS_LABELS = { verified: "Verified", built: "Built", gap: "Gap" };
+const filters = { status: "all", query: "", latestOnly: false };
+let activeArea = "all";
+
+function pill(status) {
+  return `<span class="pill status-${status}">${STATUS_LABELS[status]}</span>`;
+}
+
+function chips(files) {
+  return files
+    .map(([label, href]) => `<a class="chip" href="${href}">${label}</a>`)
+    .join("");
+}
+
+function workCard(item) {
+  return `
+    <article class="work" data-status="${item.status}" data-area="${item.area}">
+      <div class="work-top">
+        <span class="work-id">${item.id}</span>
+        ${pill(item.status)}
+        ${item.latest ? '<span class="pill latest">Latest</span>' : ""}
+      </div>
+      <h3>${item.title}</h3>
+      <p class="summary">${item.summary}</p>
+      <p class="evidence">${item.evidence}</p>
+      <p class="files">${chips(item.files)}</p>
+    </article>`;
+}
+
+function gapCard(item) {
+  return `
+    <article class="work" data-status="gap" data-area="${item.area}">
+      <div class="work-top">
+        <span class="work-id">${item.id}</span>
+        ${pill("gap")}
+      </div>
+      <h3>${item.title}</h3>
+      <p class="summary">${item.summary}</p>
+      <p class="evidence">${item.evidence}</p>
+      <p class="files">${chips(item.files)}</p>
+    </article>`;
+}
+
+function matches(item) {
+  if (activeArea !== "all" && item.area !== activeArea) return false;
+  if (filters.status !== "all" && item.status !== filters.status) return false;
+  if (filters.latestOnly && item.latest !== true) return false;
+  const haystack = `${item.id} ${item.title} ${item.summary} ${item.evidence}`.toLowerCase();
+  return filters.query === "" || haystack.includes(filters.query.toLowerCase());
+}
+
+function render() {
+  const summary = document.getElementById("summaryCards");
+  const completed = WORK.length;
+  const verified = WORK.filter((item) => item.status === "verified").length;
+  const built = WORK.filter((item) => item.status === "built").length;
+  const latest = WORK.filter((item) => item.latest === true).length;
+  summary.innerHTML = `
+    <div class="stat"><span class="stat-label">Completed items</span><span class="stat-value">${completed}</span><span class="stat-sub">across ${Object.keys(AREAS).length} areas</span></div>
+    <div class="stat"><span class="stat-label">Verified</span><span class="stat-value" style="color:var(--ok)">${verified}</span><span class="stat-sub">live check + gates</span></div>
+    <div class="stat"><span class="stat-label">Built</span><span class="stat-value" style="color:var(--info)">${built}</span><span class="stat-sub">implemented, gates green</span></div>
+    <div class="stat"><span class="stat-label">Latest cycle</span><span class="stat-value" style="color:var(--accent)">${latest}</span><span class="stat-sub">Dec 17–18 · security + chat UI</span></div>
+    <div class="stat"><span class="stat-label">Open gaps</span><span class="stat-value" style="color:var(--warn)">${GAPS.length}</span><span class="stat-sub">listed below</span></div>`;
+
+  const statusFilters = document.getElementById("statusFilters");
+  statusFilters.innerHTML = [
+    ["all", "All"],
+    ["verified", "Verified"],
+    ["built", "Built"],
+  ]
+    .map(
+      ([value, label]) =>
+        `<button type="button" data-status="${value}" aria-pressed="${filters.status === value}">${label}</button>`,
+    )
+    .join("");
+
+  const shown = WORK.filter(matches);
+  const areas = document.getElementById("areas");
+  const sections = Object.entries(AREAS)
+    .map(([key, meta]) => {
+      const items = shown.filter((item) => item.area === key);
+      if (items.length === 0) return "";
+      return `
+        <section class="area" id="area-${key}">
+          <div class="area-head">
+            <span class="area-code">${meta.code}</span>
+            <h2>${meta.label}</h2>
+            <span class="area-counts">${items.length} shown</span>
+          </div>
+          <div class="work-grid">${items.map(workCard).join("")}</div>
+        </section>`;
+    })
+    .join("");
+  areas.innerHTML = sections || '<p class="empty">No completed work matches these filters.</p>';
+
+  const gaps = document.getElementById("gaps");
+  const gapItems = GAPS.filter((item) => {
+    if (activeArea !== "all" && item.area !== activeArea) return false;
+    const haystack = `${item.id} ${item.title} ${item.summary} ${item.evidence}`.toLowerCase();
+    return filters.query === "" || haystack.includes(filters.query.toLowerCase());
+  });
+  gaps.innerHTML = gapItems.length
+    ? `
+      <div class="area-head" style="margin-top:26px">
+        <span class="area-code">NEXT</span>
+        <h2>Remaining gaps</h2>
+        <span class="area-counts">${gapItems.length} items</span>
+      </div>
+      <div class="work-grid">${gapItems.map(gapCard).join("")}</div>`
+    : "";
+
+  const areaCount = activeArea === "all" ? "all areas" : AREAS[activeArea].label;
+  document.getElementById("resultCount").textContent =
+    `${shown.length} completed item${shown.length === 1 ? "" : "s"} · ${areaCount}` +
+    (filters.query ? ` · search “${filters.query}”` : "") +
+    (filters.latestOnly ? " · latest cycle" : "");
+}
+
+document.getElementById("search").addEventListener("input", (event) => {
+  filters.query = event.currentTarget.value.trim();
+  render();
+});
+document.getElementById("statusFilters").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-status]");
+  if (!button) return;
+  filters.status = button.dataset.status;
+  render();
+});
+document.getElementById("latestOnly").addEventListener("change", (event) => {
+  filters.latestOnly = event.currentTarget.checked;
+  render();
+});
+document.getElementById("reset").addEventListener("click", () => {
+  filters.status = "all";
+  filters.query = "";
+  filters.latestOnly = false;
+  activeArea = "all";
+  document.getElementById("search").value = "";
+  document.getElementById("latestOnly").checked = false;
+  syncAreaBar();
+  render();
+});
+
+// Area jump chips are generated into the toolbar once.
+const areaBar = document.createElement("div");
+areaBar.className = "segmented";
+areaBar.setAttribute("role", "group");
+areaBar.setAttribute("aria-label", "Area");
+areaBar.innerHTML = [["all", "All areas"], ...Object.entries(AREAS).map(([key, meta]) => [key, meta.label])]
+  .map(
+    ([value, label]) =>
+      `<button type="button" data-area="${value}" aria-pressed="${value === activeArea}">${label}</button>`,
+  )
+  .join("");
+document.querySelector(".toolbar").insertBefore(areaBar, document.getElementById("statusFilters"));
+
+function syncAreaBar() {
+  for (const item of areaBar.querySelectorAll("button")) {
+    item.setAttribute("aria-pressed", String(item.dataset.area === activeArea));
+  }
+}
+
+areaBar.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-area]");
+  if (!button) return;
+  activeArea = button.dataset.area;
+  syncAreaBar();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

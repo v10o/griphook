@@ -1,0 +1,686 @@
+{
+  "version": "2.5.1",
+  "generatedAt": "2026-12-11T22:45:46.925Z",
+  "elapsedMs": 1466,
+  "engineUrl": "http://127.0.0.1:42637",
+  "results": [
+    {
+      "id": "server.info",
+      "story": "infra",
+      "status": "ok",
+      "critical": true,
+      "ms": 2,
+      "note": "v2.5.1, pid 285994"
+    },
+    {
+      "id": "experimental.flag.get",
+      "story": "L-302",
+      "status": "ok",
+      "critical": true,
+      "ms": 82,
+      "note": "todo flag disabled"
+    },
+    {
+      "id": "config.get",
+      "story": "L-704",
+      "status": "ok",
+      "critical": false,
+      "ms": 10,
+      "note": "2 config entries, path /tmp/griphook-probe-SkruL7/config-opencode/opencode.json, experimental {\"todo\":true}"
+    },
+    {
+      "id": "location.get",
+      "story": "L-103",
+      "status": "ok",
+      "critical": true,
+      "ms": 3,
+      "note": "project 4be61dea723cf8fca843c8ceddb1fcade8234bd3, canonical /tmp/griphook-probe-SkruL7/repo"
+    },
+    {
+      "id": "project.list",
+      "story": "L-103",
+      "status": "ok",
+      "critical": false,
+      "ms": 3,
+      "note": "1 project, probe repo registered"
+    },
+    {
+      "id": "model.list",
+      "story": "L-203",
+      "status": "ok",
+      "critical": false,
+      "ms": 3,
+      "note": "0 models"
+    },
+    {
+      "id": "model.default",
+      "story": "L-203",
+      "status": "ok",
+      "critical": false,
+      "ms": 3,
+      "note": "no default model"
+    },
+    {
+      "id": "integration.list",
+      "story": "L-702",
+      "status": "ok",
+      "critical": false,
+      "ms": 2,
+      "note": "0 integrations"
+    },
+    {
+      "id": "provider.list",
+      "story": "L-704",
+      "status": "ok",
+      "critical": false,
+      "ms": 89,
+      "note": "0 providers"
+    },
+    {
+      "id": "credential.list",
+      "story": "L-704",
+      "status": "ok",
+      "critical": false,
+      "ms": 40,
+      "note": "0 credentials"
+    },
+    {
+      "id": "agent.list",
+      "story": "L-203",
+      "status": "ok",
+      "critical": false,
+      "ms": 22,
+      "note": "7 agents (Build, General, Explore, Compaction)"
+    },
+    {
+      "id": "session.create",
+      "story": "L-201",
+      "status": "ok",
+      "critical": true,
+      "ms": 381,
+      "note": "id ses_d98b75296ffe3WkUqkIuaQc0Rz, title \"Griphook capability probe\", model default"
+    },
+    {
+      "id": "session.list directory filter",
+      "story": "L-104",
+      "status": "ok",
+      "critical": true,
+      "ms": 24,
+      "note": "1 session in repo (probe present: true), 0 in empty dir, leaked: false"
+    },
+    {
+      "id": "session.list search",
+      "story": "L-102",
+      "status": "ok",
+      "critical": false,
+      "ms": 6,
+      "note": "1 match, previous cursor present"
+    },
+    {
+      "id": "session.get",
+      "story": "L-301",
+      "status": "ok",
+      "critical": false,
+      "ms": 7,
+      "note": "outcome none, tokens {\"input\":0,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}}, cost 0"
+    },
+    {
+      "id": "session.update title",
+      "story": "L-301",
+      "status": "ok",
+      "critical": true,
+      "ms": 6,
+      "note": "title \"Probe renamed\""
+    },
+    {
+      "id": "session.update archived",
+      "story": "L-307",
+      "status": "ok",
+      "critical": false,
+      "ms": 16,
+      "note": "archived list contains probe: true"
+    },
+    {
+      "id": "session.update permissions",
+      "story": "L-203",
+      "status": "ok",
+      "critical": false,
+      "ms": 3,
+      "note": "permission preset accepted"
+    },
+    {
+      "id": "session.create with preset",
+      "story": "L-203",
+      "status": "ok",
+      "critical": false,
+      "ms": 4,
+      "note": "id ses_d98b7510affekyfjRkSMc3n33S"
+    },
+    {
+      "id": "session.switchModel",
+      "story": "L-203",
+      "status": "skipped",
+      "critical": false,
+      "ms": 0,
+      "note": "no models configured"
+    },
+    {
+      "id": "permission.request.list",
+      "story": "L-501",
+      "status": "ok",
+      "critical": true,
+      "ms": 2,
+      "note": "0 pending requests"
+    },
+    {
+      "id": "permission.saved.list",
+      "story": "L-504",
+      "status": "ok",
+      "critical": true,
+      "ms": 19,
+      "note": "0 saved rules"
+    },
+    {
+      "id": "form.create",
+      "story": "L-501",
+      "status": "ok",
+      "critical": true,
+      "ms": 94,
+      "note": "frm_26748af69001YYIGdX5v0YiQ6E, 2 fields"
+    },
+    {
+      "id": "form.list",
+      "story": "L-501",
+      "status": "ok",
+      "critical": true,
+      "ms": 86,
+      "note": "1 pending form (probe present: true)"
+    },
+    {
+      "id": "form.get",
+      "story": "L-501",
+      "status": "ok",
+      "critical": false,
+      "ms": 20,
+      "note": "status pending, 2 fields"
+    },
+    {
+      "id": "form.reply",
+      "story": "L-501",
+      "status": "ok",
+      "critical": true,
+      "ms": 11,
+      "note": "status answered"
+    },
+    {
+      "id": "form.cancel",
+      "story": "L-501",
+      "status": "ok",
+      "critical": false,
+      "ms": 48,
+      "note": "status cancelled"
+    },
+    {
+      "id": "vcs.get",
+      "story": "L-401",
+      "status": "ok",
+      "critical": true,
+      "ms": 1,
+      "note": "git, branch main (default main)"
+    },
+    {
+      "id": "vcs.branch.list",
+      "story": "L-202",
+      "status": "ok",
+      "critical": false,
+      "ms": 5,
+      "note": "1 branch (main)"
+    },
+    {
+      "id": "vcs.status",
+      "story": "L-402",
+      "status": "ok",
+      "critical": true,
+      "ms": 11,
+      "note": "2 files (src/added.ts added +1/-0, src/hello.ts modified +2/-1)"
+    },
+    {
+      "id": "vcs.base",
+      "story": "L-401",
+      "status": "ok",
+      "critical": false,
+      "ms": 45,
+      "note": "main refs/heads/main (default)"
+    },
+    {
+      "id": "vcs.diff working",
+      "story": "L-602",
+      "status": "ok",
+      "critical": true,
+      "ms": 13,
+      "note": "2 diffs, 404 patch bytes"
+    },
+    {
+      "id": "worktree.list",
+      "story": "L-202",
+      "status": "ok",
+      "critical": false,
+      "ms": 1,
+      "note": "1 worktree"
+    },
+    {
+      "id": "worktree.create",
+      "story": "L-202",
+      "status": "ok",
+      "critical": false,
+      "ms": 11,
+      "note": "/tmp/griphook-probe-SkruL7/data/opencode/worktree/4be61d/griphook-probe (exists: true)"
+    },
+    {
+      "id": "worktree.remove",
+      "story": "L-202",
+      "status": "ok",
+      "critical": false,
+      "ms": 7,
+      "note": "removed, exists: false"
+    },
+    {
+      "id": "session.diff",
+      "story": "L-601",
+      "status": "ok",
+      "critical": true,
+      "ms": 3,
+      "note": "0 files (agent edits only)"
+    },
+    {
+      "id": "experimental.contextUsage",
+      "story": "L-403",
+      "status": "ok",
+      "critical": false,
+      "ms": 11,
+      "note": "estimated 7189 of window {\"measured\":0,\"limit\":0,\"lastOutput\":0,\"lastReasoning\":0}, buckets 3"
+    },
+    {
+      "id": "usage.limits",
+      "story": "L-105",
+      "status": "ok",
+      "critical": false,
+      "ms": 1,
+      "note": "null (local-only account)"
+    },
+    {
+      "id": "experimental.contextRaw",
+      "story": "L-302",
+      "status": "ok",
+      "critical": false,
+      "ms": 8,
+      "note": "6 parts, 1 tool parts, todowrite visible: true"
+    },
+    {
+      "id": "session.inbox.list",
+      "story": "L-305",
+      "status": "ok",
+      "critical": false,
+      "ms": 2,
+      "note": "0 queued items"
+    },
+    {
+      "id": "session.fork",
+      "story": "L-307",
+      "status": "ok",
+      "critical": false,
+      "ms": 2,
+      "note": "rejected empty session (expected: fork needs at least one message)"
+    },
+    {
+      "id": "experimental.export",
+      "story": "L-307",
+      "status": "ok",
+      "critical": false,
+      "ms": 2,
+      "note": "0 messages, info ses_d98b75296ffe3WkUqkIuaQc0Rz"
+    },
+    {
+      "id": "session.compact",
+      "story": "L-403",
+      "status": "ok",
+      "critical": false,
+      "ms": 4,
+      "note": "accepted, inbox id msg_26748b08c001Po2BXI5tmJd2cj"
+    },
+    {
+      "id": "file.find",
+      "story": "L-102",
+      "status": "ok",
+      "critical": true,
+      "ms": 41,
+      "note": "1 match (src/hello.ts)"
+    },
+    {
+      "id": "file.list",
+      "story": "L-102",
+      "status": "ok",
+      "critical": false,
+      "ms": 2,
+      "note": "3 entries"
+    },
+    {
+      "id": "event.subscribe",
+      "story": "L-304",
+      "status": "ok",
+      "critical": true,
+      "ms": 4,
+      "note": "first event: server.connected"
+    },
+    {
+      "id": "session.remove",
+      "story": "cleanup",
+      "status": "ok",
+      "critical": false,
+      "ms": 9,
+      "note": "removed 2 sessions"
+    }
+  ],
+  "samples": {
+    "configEntries": 2,
+    "models": [],
+    "integrations": [],
+    "providers": [],
+    "credentialCount": 0,
+    "agentCount": 7,
+    "savedPermissionCount": 0,
+    "form": {
+      "id": "frm_26748af69001YYIGdX5v0YiQ6E",
+      "sessionID": "ses_d98b75296ffe3WkUqkIuaQc0Rz",
+      "title": "Griphook probe question",
+      "metadata": {
+        "kind": "question"
+      },
+      "fields": [
+        {
+          "key": "q0",
+          "title": "Which command should run?",
+          "required": true,
+          "type": "string",
+          "options": [
+            {
+              "value": "List running containers",
+              "label": "List running containers",
+              "description": "docker ps"
+            }
+          ]
+        },
+        {
+          "key": "q1",
+          "title": "Extra context",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "Include sizes",
+              "label": "Include sizes"
+            }
+          ],
+          "default": [
+            "Include sizes"
+          ]
+        }
+      ]
+    },
+    "vcsBranches": [
+      "main"
+    ],
+    "vcsStatus": [
+      {
+        "file": "src/added.ts",
+        "additions": 1,
+        "deletions": 0,
+        "status": "added"
+      },
+      {
+        "file": "src/hello.ts",
+        "additions": 2,
+        "deletions": 1,
+        "status": "modified"
+      }
+    ],
+    "sessionDiffCount": 0,
+    "contextUsage": {
+      "sessionID": "ses_d98b75296ffe3WkUqkIuaQc0Rz",
+      "throughSeq": 0,
+      "compacted": false,
+      "compactionCount": 0,
+      "estimatedTotal": 7189,
+      "window": {
+        "measured": 0,
+        "limit": 0,
+        "lastOutput": 0,
+        "lastReasoning": 0
+      },
+      "cache": {
+        "last": {
+          "input": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "session": {
+          "input": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "misses": 0
+      },
+      "media": {
+        "count": 0,
+        "bytes": 0
+      },
+      "prompt": {
+        "source": "live",
+        "system": [
+          {
+            "label": "Base harness prompt",
+            "source": "core/system",
+            "chars": 1808,
+            "tokens": 452
+          },
+          {
+            "label": "codemode",
+            "source": "core/codemode",
+            "chars": 2897,
+            "tokens": 828
+          },
+          {
+            "label": "skill-guidance",
+            "source": "core/skill-guidance",
+            "chars": 7971,
+            "tokens": 1993
+          },
+          {
+            "label": "date",
+            "source": "core/date",
+            "chars": 29,
+            "tokens": 7
+          },
+          {
+            "label": "environment",
+            "source": "core/environment",
+            "chars": 376,
+            "tokens": 94
+          }
+        ],
+        "tools": [
+          {
+            "label": "edit",
+            "source": "tool/edit",
+            "chars": 1505,
+            "tokens": 430
+          },
+          {
+            "label": "glob",
+            "source": "tool/glob",
+            "chars": 618,
+            "tokens": 177
+          },
+          {
+            "label": "grep",
+            "source": "tool/grep",
+            "chars": 1077,
+            "tokens": 308
+          },
+          {
+            "label": "question",
+            "source": "tool/question",
+            "chars": 1414,
+            "tokens": 404
+          },
+          {
+            "label": "read",
+            "source": "tool/read",
+            "chars": 880,
+            "tokens": 251
+          },
+          {
+            "label": "shell",
+            "source": "tool/shell",
+            "chars": 1551,
+            "tokens": 443
+          },
+          {
+            "label": "skill",
+            "source": "tool/skill",
+            "chars": 462,
+            "tokens": 132
+          },
+          {
+            "label": "subagent",
+            "source": "tool/subagent",
+            "chars": 1888,
+            "tokens": 539
+          },
+          {
+            "label": "todowrite",
+            "source": "tool/todowrite",
+            "chars": 1063,
+            "tokens": 304
+          },
+          {
+            "label": "webfetch",
+            "source": "tool/webfetch",
+            "chars": 762,
+            "tokens": 218
+          },
+          {
+            "label": "websearch",
+            "source": "tool/websearch",
+            "chars": 410,
+            "tokens": 117
+          },
+          {
+            "label": "write",
+            "source": "tool/write",
+            "chars": 518,
+            "tokens": 148
+          },
+          {
+            "label": "execute",
+            "source": "tool/execute",
+            "chars": 1189,
+            "tokens": 340
+          }
+        ]
+      },
+      "buckets": [
+        {
+          "id": "cm_catalog",
+          "tokens": 4643,
+          "count": 2,
+          "items": [
+            {
+              "id": "tools",
+              "label": "Tool definitions (13)",
+              "tokens": 3815,
+              "chars": 13351,
+              "ref": {
+                "kind": "tools"
+              }
+            },
+            {
+              "id": "sys:1:core/codemode",
+              "label": "codemode",
+              "tokens": 828,
+              "chars": 2897,
+              "ref": {
+                "kind": "instruction",
+                "source": "core/codemode"
+              }
+            }
+          ]
+        },
+        {
+          "id": "skills",
+          "tokens": 1993,
+          "count": 1,
+          "items": [
+            {
+              "id": "sys:2:core/skill-guidance",
+              "label": "skill-guidance",
+              "tokens": 1993,
+              "chars": 7971,
+              "ref": {
+                "kind": "instruction",
+                "source": "core/skill-guidance"
+              }
+            }
+          ]
+        },
+        {
+          "id": "baseline",
+          "tokens": 553,
+          "count": 3,
+          "items": [
+            {
+              "id": "sys:0:core/system",
+              "label": "Base harness prompt",
+              "tokens": 452,
+              "chars": 1808,
+              "ref": {
+                "kind": "system",
+                "source": "core/system"
+              }
+            },
+            {
+              "id": "sys:4:core/environment",
+              "label": "environment",
+              "tokens": 94,
+              "chars": 376,
+              "ref": {
+                "kind": "instruction",
+                "source": "core/environment"
+              }
+            },
+            {
+              "id": "sys:3:core/date",
+              "label": "date",
+              "tokens": 7,
+              "chars": 29,
+              "ref": {
+                "kind": "instruction",
+                "source": "core/date"
+              }
+            }
+          ]
+        }
+      ],
+      "steps": []
+    },
+    "contextRaw": {
+      "parts": 6,
+      "toolParts": 1,
+      "toolTitles": [
+        "Tool definitions (13)"
+      ],
+      "todoVisible": true
+    },
+    "inboxCount": 0,
+    "exportedMessageCount": 0
+  }
+}

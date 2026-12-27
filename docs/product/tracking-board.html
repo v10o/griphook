@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Griphook story board</title>
+<style>
+  :root {
+    --bg: #0e0e0d;
+    --chrome: #121211;
+    --surface: #181817;
+    --raised: #1f1f1d;
+    --hover: #232321;
+    --active: #2a2a27;
+    --line: #262624;
+    --line-2: #34332f;
+    --ink: #edebe6;
+    --ink-2: #b8b5ad;
+    --ink-3: #8a877f;
+    --ink-4: #6b6862;
+    --accent: #e07a45;
+    --accent-dim: rgb(224 122 69 / 14%);
+    --ok: #86b07e;
+    --ok-bg: #1b2a1f;
+    --warn: #d9a75a;
+    --warn-bg: #2a2316;
+    --err: #d97a6c;
+    --err-bg: #2a1917;
+    --scrim: rgb(5 5 5 / 72%);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r1: 2px;
+    --r2: 3px;
+    --r3: 4px;
+    --s1: 6px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 24px;
+    --shadow: 0 18px 40px rgb(0 0 0 / 35%);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  body { padding-bottom: 64px; }
+
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: #f2b08c; }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  button, input, select { font: inherit; }
+
+  .wrap {
+    width: min(1440px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .page-head {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #141413, var(--bg));
+    padding: 42px 0 28px;
+    margin-bottom: 26px;
+  }
+
+  .eyebrow {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    font-weight: 600;
+  }
+
+  .lede {
+    max-width: 880px;
+    margin: 12px 0 0;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    color: var(--ink-3);
+    font-size: 12.5px;
+  }
+
+  .meta a { color: var(--ink-2); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stat {
+    border: 1px solid var(--line);
+    border-radius: var(--r3);
+    background: var(--surface);
+    padding: 14px 15px;
+  }
+
+  .stat-label {
+    color: var(--ink-3);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  .stat-value {
+    display: block;
+    margin-top: 6px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+
+  .stat-sub { margin-top: 5px; color: var(--ink-4); font-size: 11.5px; }
+
+  .progress {
+    display: flex;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--active);
+  }
+
+  .progress > i { display: block; height: 100%; }
+  .progress .p-done { background: var(--ok); }
+  .progress .p-partial { background: var(--warn); }
+  .progress .p-blocked { background: var(--err); }
+
+  .overall {
+    border: 1px solid var(--line);
+    border-radius: var(--r3);
+    background: var(--surface);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .overall-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .overall-top strong { font-size: 13px; font-weight: 600; }
+  .overall-top span { color: var(--ink-3); font-size: 12px; }
+
+  .release-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .release {
+    border: 1px solid var(--line);
+    border-radius: var(--r3);
+    background: var(--chrome);
+    padding: 12px 13px;
+  }
+
+  .release-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .release-head b { font-size: 12.5px; font-weight: 600; }
+  .release-head span { color: var(--ink-3); font-size: 11px; }
+
+  .next-up {
+    border: 1px solid var(--line-2);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--r3);
+    background: var(--raised);
+    padding: 14px 16px;
+    margin-bottom: 22px;
+  }
+
+  .next-up h2 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .next-up ol { margin: 0; padding-left: 20px; color: var(--ink-2); }
+  .next-up li { margin: 4px 0; }
+  .next-up li b { color: var(--ink); font-weight: 600; }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+
+  .search {
+    flex: 1 1 220px;
+    min-width: 180px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r1);
+    background: var(--surface);
+    color: var(--ink);
+    outline: none;
+  }
+
+  .search::placeholder { color: var(--ink-4); }
+  .search:focus { border-color: var(--accent); }
+
+  .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    background: var(--chrome);
+  }
+
+  .segmented button {
+    height: 26px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: var(--r1);
+    background: none;
+    color: var(--ink-3);
+    font-size: 11.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .segmented button:hover { background: var(--hover); color: var(--ink-2); }
+  .segmented button[aria-pressed="true"] { background: var(--active); color: var(--ink); }
+  .segmented button:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+
+  .select {
+    height: 32px;
+    padding: 0 28px 0 9px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r1);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12px;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--r1);
+    color: var(--ink-2);
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .toggle input { accent-color: var(--accent); }
+
+  .reset {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: var(--r1);
+    background: none;
+    color: var(--ink-3);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .reset:hover { background: var(--hover); color: var(--ink); }
+
+  .result-count {
+    margin: 0 0 16px;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .epic {
+    margin: 0 0 30px;
+  }
+
+  .epic-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .epic-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .epic-head .epic-num {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .epic-head .epic-counts {
+    margin-left: auto;
+    color: var(--ink-3);
+    font-size: 11.5px;
+  }
+
+  .epic-progress {
+    width: 96px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--active);
+  }
+
+  .epic-progress > i { display: block; height: 100%; background: var(--accent); }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+
+  .story {
+    border: 1px solid var(--line);
+    border-radius: var(--r3);
+    background: var(--surface);
+    padding: 14px 15px;
+    min-width: 0;
+  }
+
+  .story[data-status="done"] { border-color: #26352a; }
+  .story[data-status="partial"] { border-color: #3a3220; }
+  .story[data-status="blocked"] { border-color: #3a2421; background: #181312; }
+
+  .story-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .story-id {
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .story h3 {
+    margin: 0 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 20px;
+    padding: 0 7px;
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .pill.status-done { border-color: #2c4030; background: var(--ok-bg); color: var(--ok); }
+  .pill.status-partial { border-color: #4a3a20; background: var(--warn-bg); color: var(--warn); }
+  .pill.status-todo { border-color: var(--line); background: var(--raised); color: var(--ink-3); }
+  .pill.status-blocked { border-color: #4a2a24; background: var(--err-bg); color: var(--err); }
+
+  .story .summary {
+    margin: 0 0 8px;
+    color: var(--ink-2);
+    font-size: 12.5px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0 0 9px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--r1);
+    background: var(--chrome);
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .chip.p0 { color: #f2b08c; border-color: #4a3022; }
+  .chip.p1 { color: var(--warn); border-color: #4a3a20; }
+  .chip.p2 { color: var(--ink-4); }
+
+  .note {
+    margin: 0 0 10px;
+    padding: 8px 9px;
+    border-left: 2px solid var(--line-2);
+    background: var(--chrome);
+    color: var(--ink-2);
+    font-size: 11.5px;
+  }
+
+  .story[data-status="partial"] .note { border-left-color: var(--warn); }
+  .story[data-status="blocked"] .note { border-left-color: var(--err); }
+
+  .blocker {
+    margin: 0 0 10px;
+    color: var(--err);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  details {
+    border-top: 1px solid var(--line);
+    padding-top: 7px;
+  }
+
+  details > summary {
+    color: var(--ink-3);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  details > summary:hover { color: var(--ink-2); }
+  details[open] > summary { color: var(--ink-2); }
+
+  details ul {
+    margin: 8px 0 8px;
+    padding-left: 18px;
+    color: var(--ink-2);
+    font-size: 11.5px;
+  }
+
+  details li { margin: 3px 0; }
+
+  .depends,
+  .links {
+    margin: 6px 0 0;
+    color: var(--ink-3);
+    font-size: 11px;
+  }
+
+  .links a { margin-right: 9px; }
+
+  .empty {
+    padding: 42px 0;
+    color: var(--ink-3);
+    text-align: center;
+  }
+
+  .foot {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .foot h2 {
+    margin: 0 0 8px;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+
+  .foot code {
+    padding: 1px 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--r1);
+    background: var(--raised);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  @media (max-width: 720px) {
+    .wrap { width: min(100% - 24px, 1440px); }
+    .page-head { padding-top: 28px; }
+    .story-grid { grid-template-columns: 1fr; }
+    .toolbar { position: static; }
+    .segmented { width: 100%; }
+    .segmented button { flex: 1; }
+  }
+
+  @media print {
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --chrome: #fff;
+      --surface: #fff;
+      --raised: #fff;
+      --hover: #f2f2f2;
+      --active: #e8e8e8;
+      --line: #c8c8c8;
+      --line-2: #999;
+      --ink: #111;
+      --ink-2: #222;
+      --ink-3: #444;
+      --ink-4: #555;
+      --accent: #8a3f1d;
+      --accent-dim: #f4e6df;
+      --ok: #2f5d2a;
+      --ok-bg: #eef5ec;
+      --warn: #6b4d12;
+      --warn-bg: #f8f0dd;
+      --err: #8a2f27;
+      --err-bg: #fbebe8;
+    }
+    body { background: #fff; color: #111; }
+    .page-head, .stat, .release, .next-up, .story, .overall { background: #fff; color: #111; border-color: #bbb; }
+    .toolbar, .meta, .result-count { display: none; }
+    .story { break-inside: avoid; }
+    .story-grid { grid-template-columns: 1fr 1fr; }
+    a { color: #111; }
+  }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Griphook · product tracking</p>
+    <h1>59-story board</h1>
+    <p class="lede">
+      Every story in the Lathe v2 and Fanout set, with the current implementation state.
+      Epics 1–7 are the shipped desktop shell; Epic 8 is the multi-agent Fanout expansion.
+      Statuses reflect the code in this repository on 2026-12-12.
+    </p>
+    <div class="meta">
+      <span>Updated 2026-12-12</span>
+      <a href="work-tracker.html">Completed work</a>
+      <a href="fanout-implementation-plan.md">Implementation plan</a>
+      <a href="stories-fanout.md">Epic 8 stories</a>
+      <a href="stories-v2.md">Epic 1–7 stories</a>
+      <a href="../design/approved-v2.md">Design tokens</a>
+      <a href="../design/griphook-fanout.html">Fanout mockup</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Story status summary" id="summaryCards"></section>
+  <section class="overall" aria-label="Overall progress">
+    <div class="overall-top">
+      <strong>Overall progress</strong>
+      <span id="overallText"></span>
+    </div>
+    <div class="progress" id="overallBar" aria-hidden="true"></div>
+  </section>
+  <section aria-label="Release progress" class="release-grid" id="releaseCards"></section>
+
+  <section class="next-up">
+    <h2>Next up</h2>
+    <ol>
+      <li><b>Close the acceptance gaps.</b> Walk the 31 partials and finish the named missing criteria, starting with structured handoff verification and the check-failure actions.</li>
+      <li><b>Blocked connectors.</b> L-702, L-703 and L-706 need a code-provider connector, an identity layer and a cloud runtime; the pull-request path in L-820 stays disabled until then.</li>
+      <li><b>Hardening.</b> Exercise a real provider and a large repo, then add three-way overlap views, role attribution in the combined diff and project-level Fanout settings.</li>
+    </ol>
+  </section>
+
+  <section class="toolbar" aria-label="Filters">
+    <label class="visually-hidden" for="search">Search stories</label>
+    <input class="search" id="search" type="search" placeholder="Search stories…" autocomplete="off">
+    <div class="segmented" id="statusFilters" role="group" aria-label="Status"></div>
+    <label>
+      <span class="visually-hidden">Epic</span>
+      <select class="select" id="epicFilter">
+        <option value="all">All epics</option>
+        <option value="1">Epic 1 · Shell</option>
+        <option value="2">Epic 2 · Home</option>
+        <option value="3">Epic 3 · Session</option>
+        <option value="4">Epic 4 · Environment</option>
+        <option value="5">Epic 5 · Approvals</option>
+        <option value="6">Epic 6 · Changes</option>
+        <option value="7">Epic 7 · Settings</option>
+        <option value="8">Epic 8 · Fanout</option>
+      </select>
+    </label>
+    <label>
+      <span class="visually-hidden">Priority</span>
+      <select class="select" id="priorityFilter">
+        <option value="all">All priorities</option>
+        <option value="P0">P0</option>
+        <option value="P1">P1</option>
+        <option value="P2">P2</option>
+      </select>
+    </label>
+    <label>
+      <span class="visually-hidden">Release</span>
+      <select class="select" id="releaseFilter">
+        <option value="all">All releases</option>
+        <option value="MVP">MVP</option>
+        <option value="Fanout v1">Fanout v1</option>
+        <option value="Next">Next</option>
+        <option value="Fanout v1.1">Fanout v1.1</option>
+        <option value="Later">Later</option>
+      </select>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="hideDone"> Hide done
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="expandAll"> Expand details
+    </label>
+    <button class="reset" id="reset" type="button">Reset</button>
+  </section>
+
+  <p class="result-count" id="resultCount" aria-live="polite"></p>
+  <div id="epics"></div>
+
+  <footer class="foot">
+    <h2>How to update this board</h2>
+    <p>
+      Story status lives in the <code>STORIES</code> array in this file. Use
+      <code>status: "done" | "partial" | "todo" | "blocked"</code>, keep the
+      <code>note</code> accurate, and add code/test links when a story lands.
+      Mark a story <code>done</code> only when every acceptance criterion and the
+      cross-cutting criteria pass; use <code>partial</code> with the exact remaining
+      gap. The page is static and stores only filter preferences in this browser.
+    </p>
+    <p>
+      Source of truth: <a href="stories-v2.md">Epics 1–7</a>,
+      <a href="stories-fanout.md">Epic 8 (Fanout)</a>.
+      Delivery plan: <a href="fanout-implementation-plan.md">fanout-implementation-plan.md</a>.
+      Delivery log: <a href="work-tracker.html">work-tracker.html</a>.
+    </p>
+  </footer>
+</main>
+
+<script>
+const EPICS = {
+  1: "App shell and sidebar",
+  2: "New session home",
+  3: "Running session",
+  4: "Environment panel",
+  5: "Permission approvals",
+  6: "Changes review",
+  7: "Settings",
+  8: "Fanout mode",
+};
+
+const STATUS_LABELS = {
+  done: "Done",
+  partial: "Partial",
+  todo: "Not started",
+  blocked: "Blocked",
+};
+
+const RELEASES = ["MVP", "Fanout v1", "Next", "Fanout v1.1", "Later"];
+
+// Update only these fields as work lands: status, note, criteria, code, blocker.
+const STORIES = [
+  {
+    id: "L-101", epic: 1, title: "Window chrome and update notice", priority: "P0", size: "S",
+    release: "MVP", status: "done", phase: "M1", dependsOn: [],
+    summary: "Frameless custom titlebar with history arrows, separate sidebar and environment-panel toggles, File/Edit/View/Window/Help menus, and minimize/close.",
+    note: "Shipped. The Update ready chip is intentionally omitted by product decision because there is no app updater; the titlebar is 44px rather than the story's 40px.",
+    criteria: ["Titlebar with back, forward, sidebar toggle and menus.", "Back and forward follow in-window history.", "Update-ready chip and restart flow are out of scope by decision."],
+    code: [["header.tsx", "../../src/renderer/components/header.tsx"], ["ipc-guard.ts", "../../src/main/ipc-guard.ts"], ["menu.ts", "../../src/main/menu.ts"]],
+  },
+  {
+    id: "L-102", epic: 1, title: "Search or jump to", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M4", dependsOn: [],
+    summary: "Ctrl/Cmd+K palette spanning projects, sessions, files in the current project, and settings.",
+    note: "Shipped with ranked groups of five, arrow/Enter/Esc handling, focus restoration, and the 100 ms budget covered by tests.",
+    criteria: ["Shortcut works anywhere, including during streaming.", "Results grouped by type with the five best per group.", "Keyboard navigation and focus restoration."],
+    code: [["search.ts", "../../src/renderer/search.ts"], ["search-palette.tsx", "../../src/renderer/components/search-palette.tsx"], ["search.test.ts", "../../tests/unit/search.test.ts"]],
+  },
+  {
+    id: "L-103", epic: 1, title: "Fanout: open projects", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M4", dependsOn: [],
+    summary: "Open-project group with live running/approval activity, add, reveal, rename, remove and persisted drag order.",
+    note: "Shipped. The rail currently labels this project group 'Fanout'; Epic 8 needs the Projects vs Fanout naming decision before a second Fanout group is added.",
+    criteria: ["Rows show project name and live activity in words.", "+ adds a folder, including non-git folders with a warning.", "Context menu, drag reorder and persistence."],
+    code: [["rail.tsx", "../../src/renderer/views/rail.tsx"], ["project-service.ts", "../../src/main/project/project-service.ts"], ["project-service.test.ts", "../../tests/unit/project-service.test.ts"]],
+  },
+  {
+    id: "L-104", epic: 1, title: "Session list with readable status", priority: "P0", size: "M",
+    release: "MVP", status: "partial", phase: "M1", dependsOn: [],
+    summary: "Sessions grouped by date with status words, approval-first sorting, and status/project filters.",
+    note: "Gap: the rail says Running but not 'Running · step n/N'. Plan counts are only available for the open chat; add per-session plan summaries from the event stream.",
+    criteria: ["Today / Last 3 days / Last 30 days / Older, empty groups hidden.", "Status in words; approval rows first.", "Filter by status and project."],
+    code: [["session-list.ts", "../../src/renderer/session-list.ts"], ["rail.tsx", "../../src/renderer/views/rail.tsx"], ["session-list.test.ts", "../../tests/unit/session-list.test.ts"]],
+  },
+  {
+    id: "L-105", epic: 1, title: "Sidebar footer and collapse", priority: "P1", size: "S",
+    release: "Next", status: "blocked", phase: "P1", dependsOn: [],
+    summary: "Usage-today meter against the daily limit, amber threshold, Settings link, and persisted sidebar collapse.",
+    note: "Gap: the account row is missing until L-703. The local usage ledger, amber state, Ctrl/Cmd+B collapse and persistence are shipped.",
+    criteria: ["Usage today with token count and limit meter.", "Amber at 80%; collapse state persists.", "Account row depends on L-703."],
+    blocker: "Blocked by the missing identity/org layer (L-703).",
+    code: [["usage.ts", "../../src/renderer/usage.ts"], ["rail.tsx", "../../src/renderer/views/rail.tsx"], ["usage.test.ts", "../../tests/unit/usage.test.ts"]],
+  },
+  {
+    id: "L-201", epic: 2, title: "Start a session from the home composer", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M1", dependsOn: [],
+    summary: "Home composer creates and opens a session from one prompt, with project/branch/runtime context and attachments.",
+    note: "Shipped: focus on load, disabled send, Enter/Shift+Enter, attachments, and the create-and-open path.",
+    criteria: ["Composer focused; subtitle shows the chosen context.", "Send disabled until non-whitespace text.", "Session created and opened; attachments are removable chips."],
+    code: [["home.tsx", "../../src/renderer/views/home.tsx"], ["composer.tsx", "../../src/renderer/components/composer.tsx"], ["app-store.ts", "../../src/renderer/store/app-store.ts"]],
+  },
+  {
+    id: "L-202", epic: 2, title: "Choose where the session runs", priority: "P0", size: "M",
+    release: "MVP", status: "blocked", phase: "M4", dependsOn: [],
+    summary: "Runtime, project, branch and worktree pills with remembered choices.",
+    note: "Gap: runtime is Local machine only. Project/branch search, create-branch, worktree creation and remembered choices ship today; cloud runtime waits on L-706.",
+    criteria: ["Runtime picker, Local by default.", "Project and branch search with Create branch.", "Worktree toggle and remembered per project."],
+    blocker: "Blocked by the missing cloud runtime and secret backend (L-706).",
+    code: [["run-controls.tsx", "../../src/renderer/components/run-controls.tsx"], ["run-context.ts", "../../src/renderer/run-context.ts"], ["run-context.test.ts", "../../tests/unit/run-context.test.ts"]],
+  },
+  {
+    id: "L-203", epic: 2, title: "Autonomy and model controls", priority: "P0", size: "M",
+    release: "MVP", status: "partial", phase: "M1", dependsOn: [],
+    summary: "Per-session autonomy in three levels and a model chip shared by the home and session composers.",
+    note: "Gap: no separate Reasoning label because the engine exposes no reasoning-effort slot. Autonomy presets, model discovery, Add key links and reuse are shipped.",
+    criteria: ["Low/Medium/High autonomy with matching descriptions.", "Model chip only lists valid-key models.", "Same controls in both composers."],
+    code: [["autonomy.ts", "../../src/renderer/autonomy.ts"], ["auto-model.ts", "../../src/renderer/auto-model.ts"], ["run-controls.tsx", "../../src/renderer/components/run-controls.tsx"]],
+  },
+  {
+    id: "L-204", epic: 2, title: "Starters, automation hint and background", priority: "P2", size: "S",
+    release: "Later", status: "done", phase: "P2", dependsOn: [],
+    summary: "Repo-aware starter cards, dismissible automation hint, and a texture that respects reduced motion/transparency.",
+    note: "Shipped. The Automations link is shown disabled because there is no automations surface yet.",
+    criteria: ["Three starter cards fill editable text, never send.", "Test starter only when a test script exists.", "Hint dismisses for good; texture respects OS settings."],
+    code: [["starters.ts", "../../src/renderer/starters.ts"], ["home-hint.ts", "../../src/renderer/home-hint.ts"]],
+  },
+  {
+    id: "L-301", epic: 3, title: "Session header", priority: "P0", size: "S",
+    release: "MVP", status: "done", phase: "M1", dependsOn: [],
+    summary: "Breadcrumb, inline rename, live status chip, Conversation/Changes tabs, and a remembered panel toggle.",
+    note: "Shipped, including the live working timer and Done/Stopped/Failed outcomes.",
+    criteria: ["Breadcrumb with inline title rename.", "Live status chip and tab counts.", "Panel state remembered across launches."],
+    code: [["session.tsx", "../../src/renderer/views/session.tsx"], ["format.ts", "../../src/renderer/format.ts"]],
+  },
+  {
+    id: "L-302", epic: 3, title: "Plan card", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M2", dependsOn: [],
+    summary: "Agent plan derived from todowrite as a checklist with segmented progress, revisions and per-session collapse.",
+    note: "Shipped with changed-step highlighting and the 'Plan updated' note.",
+    criteria: ["Step states: pending, current, done.", "Segmented progress with an accessible label.", "Revision highlighting and remembered collapse."],
+    code: [["plan.ts", "../../src/renderer/plan.ts"], ["plan-card.tsx", "../../src/renderer/components/plan-card.tsx"], ["plan.test.ts", "../../tests/unit/plan.test.ts"]],
+  },
+  {
+    id: "L-303", epic: 3, title: "Tool activity timeline", priority: "P0", size: "L",
+    release: "MVP", status: "done", phase: "M1", dependsOn: [],
+    summary: "Compact tool rows with tags, targets, details, expansion rules, shell tail, inline diff and read ranges.",
+    note: "Shipped. The live engine only exercises shell rows; edit/read renderings are unit-tested. Shell output keeps the last 200 lines with Show all.",
+    criteria: ["Tag, target, detail and status in words.", "Running row auto-opens; failed row stays open.", "Shell tail, edit diff and read range render correctly."],
+    code: [["tool-activity.ts", "../../src/renderer/tool-activity.ts"], ["message-row.tsx", "../../src/renderer/components/message-row.tsx"], ["tool-activity.test.ts", "../../tests/unit/tool-activity.test.ts"]],
+  },
+  {
+    id: "L-304", epic: 3, title: "Streaming reply", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M1", dependsOn: [],
+    summary: "Incremental markdown streaming with caret, stick-to-bottom, Jump to latest, and polite screen-reader chunks.",
+    note: "Shipped; the history merge fix keeps in-flight deltas and live messages when a snapshot arrives.",
+    criteria: ["Markdown streams incrementally.", "Caret and auto-scroll/jump behavior.", "Screen readers get polite chunks."],
+    code: [["session-stream.ts", "../../src/renderer/session-stream.ts"], ["Markdown.tsx", "../../src/renderer/Markdown.tsx"], ["live-region.tsx", "../../src/renderer/components/live-region.tsx"]],
+  },
+  {
+    id: "L-305", epic: 3, title: "Follow-ups and queue", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M4", dependsOn: [],
+    summary: "Steer immediately or queue a follow-up, with a step/n-of-N strip and editable queued prompts.",
+    note: "Shipped and exercised through the fake engine. Real-engine queue delivery remains a smoke-test item.",
+    criteria: ["Strip shows the current step and n/N.", "Enter steers; Ctrl/Cmd+Enter queues.", "Queued items can be edited or removed."],
+    code: [["queue.ts", "../../src/renderer/queue.ts"], ["queue-strip.tsx", "../../src/renderer/components/queue-strip.tsx"], ["queue.test.ts", "../../tests/unit/queue.test.ts"]],
+  },
+  {
+    id: "L-306", epic: 3, title: "Stop and composer controls", priority: "P0", size: "S",
+    release: "MVP", status: "done", phase: "M1", dependsOn: [],
+    summary: "Stop while running, Send otherwise, with a Stopped outcome and changes retained.",
+    note: "Shipped: session.interrupt, sub-second fake latency and a fallback timer. Killing child processes is engine-owned and was not verified with a real provider.",
+    criteria: ["Stop is the primary running action and Send otherwise.", "Turn ends within 1 s and marks Stopped.", "Changes made before the stop stay listed."],
+    code: [["composer.tsx", "../../src/renderer/components/composer.tsx"], ["session-stream.ts", "../../src/renderer/session-stream.ts"]],
+  },
+  {
+    id: "L-307", epic: 3, title: "Session actions", priority: "P1", size: "S",
+    release: "Next", status: "blocked", phase: "P1", dependsOn: [],
+    summary: "Export, archive/restore and duplicate-from-message session actions.",
+    note: "Gap: share-as-link waits for cloud sync (L-706). Markdown export, archive/restore and duplicate-from-here are shipped.",
+    criteria: ["Share exports Markdown; link sharing is cloud-gated.", "Archive moves to Archived and can restore.", "Duplicate starts before a chosen message."],
+    blocker: "Blocked by the missing sharing backend (L-703/L-706).",
+    code: [["session-export.ts", "../../src/renderer/session-export.ts"], ["session-actions.ts", "../../src/renderer/session-actions.ts"], ["session-export.test.ts", "../../tests/unit/session-export.test.ts"]],
+  },
+  {
+    id: "L-401", epic: 4, title: "Runtime, branch and worktree", priority: "P0", size: "S",
+    release: "MVP", status: "partial", phase: "M3", dependsOn: [],
+    summary: "Label/value rows for runtime, branch and worktree, plus an external-change warning.",
+    note: "Gap: the branch-switch guard while a session runs is not built because the session panel has no branch-switch control yet. Rows and the external-change warning ship.",
+    criteria: ["Runs on, Branch and Worktree rows.", "Branch switching is disabled while running.", "Uncommitted outside-session changes are counted."],
+    code: [["environment-panel.tsx", "../../src/renderer/components/environment-panel.tsx"], ["changes.ts", "../../src/renderer/changes.ts"]],
+  },
+  {
+    id: "L-402", epic: 4, title: "Changes summary", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M3", dependsOn: [],
+    summary: "Per-file panel list with status, dimmed directory, counts, generated classification and totals.",
+    note: "Shipped, including the 400 ms refresh after a tool end and Review opening the Changes tab.",
+    criteria: ["Up to eight files with status and counts.", "Generated files dimmed and counted separately.", "Totals row and Review action."],
+    code: [["environment-panel.tsx", "../../src/renderer/components/environment-panel.tsx"], ["changes.ts", "../../src/renderer/changes.ts"]],
+  },
+  {
+    id: "L-403", epic: 4, title: "Context usage", priority: "P1", size: "S",
+    release: "Next", status: "done", phase: "P1", dependsOn: [],
+    summary: "Ten-segment context meter with count/share, amber warning and Compact conversation.",
+    note: "Shipped. Provider-measured tokens are preferred when available; the fallback is the engine estimate.",
+    criteria: ["Ten segments plus count and share.", "Amber at 80% with Compact action.", "Figure reflects the provider-measured turn when present."],
+    code: [["context.ts", "../../src/renderer/context.ts"], ["environment-panel.tsx", "../../src/renderer/components/environment-panel.tsx"], ["context.test.ts", "../../tests/unit/context.test.ts"]],
+  },
+  {
+    id: "L-404", epic: 4, title: "Autonomy explained", priority: "P1", size: "S",
+    release: "Next", status: "done", phase: "P1", dependsOn: [],
+    summary: "Plain-language autonomy description in the panel, composer and chip, with a link to saved rules.",
+    note: "Shipped; tests keep each description aligned with the permissions for that level.",
+    criteria: ["Level name and one-sentence explanation.", "Updates immediately when the composer changes.", "Links to the filtered saved-rules list."],
+    code: [["autonomy.ts", "../../src/renderer/autonomy.ts"], ["environment-panel.tsx", "../../src/renderer/components/environment-panel.tsx"], ["autonomy.test.ts", "../../tests/unit/autonomy.test.ts"]],
+  },
+  {
+    id: "L-501", epic: 5, title: "Approval dialog with context", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M2", dependsOn: [],
+    summary: "Paused action shown with command, directory, reads, network, why, risk note and step count.",
+    note: "Shipped. The dialog traps focus and the session/rail status flips to Needs approval.",
+    criteria: ["Command plus Directory/Reads/Network/Why.", "Risk note in plain words.", "Waiting-for-you step label and status flips."],
+    code: [["permission-dialog.tsx", "../../src/renderer/components/permission-dialog.tsx"], ["permission-context.ts", "../../src/renderer/permission-context.ts"], ["permission-context.test.ts", "../../tests/unit/permission-context.test.ts"]],
+  },
+  {
+    id: "L-502", epic: 5, title: "Allow once, Always allow, Reject", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M2", dependsOn: [],
+    summary: "Three ranked decisions with keyboard shortcuts, exact saved pattern, reject reason and decision log.",
+    note: "Shipped. Every decision is written to the per-session log.",
+    criteria: ["Ranked buttons with Enter/Esc behavior.", "Exact pattern line for Always allow.", "Reject reason reaches the agent; choices are logged."],
+    code: [["permission-dialog.tsx", "../../src/renderer/components/permission-dialog.tsx"], ["app-store.ts", "../../src/renderer/store/app-store.ts"]],
+  },
+  {
+    id: "L-503", epic: 5, title: "Notify when not looking", priority: "P1", size: "S",
+    release: "Next", status: "done", phase: "P1", dependsOn: [],
+    summary: "OS notification when a permission is waiting while unfocused, app badge, and per-project mute.",
+    note: "Shipped. Notification content and click-through are tested; a visible OS notification is unverified under Xvfb.",
+    criteria: ["Notification names project, chat and action.", "Badge counts waiting sessions.", "Per-project mute in Settings."],
+    code: [["notifications.ts", "../../src/main/system/notifications.ts"], ["notification-content.ts", "../../src/main/system/notification-content.ts"], ["notification-content.test.ts", "../../tests/unit/notification-content.test.ts"]],
+  },
+  {
+    id: "L-504", epic: 5, title: "Review and revoke granted rules", priority: "P0", size: "S",
+    release: "MVP", status: "done", phase: "M2", dependsOn: [],
+    summary: "Saved Always-allow rules with pattern, scope, source, Revoke and confirmed Revoke all.",
+    note: "Shipped, including the environment-panel link filtered to the current project. Rule enforcement on the next tool call is engine-owned and unverified.",
+    criteria: ["Rules list pattern, scope, source and Revoke.", "Revoke all asks to confirm.", "Panel links to the current project's rules."],
+    code: [["settings.tsx", "../../src/renderer/views/settings.tsx"], ["settings-service.ts", "../../src/main/settings/service.ts"]],
+  },
+  {
+    id: "L-601", epic: 6, title: "Grouped file list", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M3", dependsOn: [],
+    summary: "Changed files grouped into Source and Generated, with status, counts, selection and arrow navigation.",
+    note: "Shipped. Generated files start collapsed; the first Source file opens by default.",
+    criteria: ["Source/Generated groups with counts.", "Selected row and status/counts.", "Arrow navigation and first-source default."],
+    code: [["changes.tsx", "../../src/renderer/views/changes.tsx"], ["changes.ts", "../../src/renderer/changes.ts"], ["changes.test.ts", "../../tests/unit/changes.test.ts"]],
+  },
+  {
+    id: "L-602", epic: 6, title: "Readable diff", priority: "P0", size: "L",
+    release: "MVP", status: "done", phase: "M3", dependsOn: [],
+    summary: "Unified/split diff with gutters, sign column, hunk context, collapse, syntax highlighting and size/binary fallback.",
+    note: "Shipped. The split choice persists; the highlighter is hand-rolled for the required languages.",
+    criteria: ["Unified default and remembered Split.", "Both gutters, sign column and muted add/delete.", "Hunk context, collapse, highlighting and 1 MB/binary summaries."],
+    code: [["changes.tsx", "../../src/renderer/views/changes.tsx"], ["diff-lines.ts", "../../src/renderer/diff-lines.ts"], ["syntax.ts", "../../src/renderer/syntax.ts"]],
+  },
+  {
+    id: "L-603", epic: 6, title: "Revert a file or everything", priority: "P0", size: "S",
+    release: "MVP", status: "done", phase: "M3", dependsOn: [],
+    summary: "Revert file/all with a line-count confirmation, a 10-second Undo toast, and session-only scope.",
+    note: "Shipped. The adapter reverse-applies the session's own patches and fails rather than overwriting unmatched files.",
+    criteria: ["Revert file/all with confirmation and line count.", "Undo toast for 10 seconds.", "Only session changes are touched."],
+    code: [["opencode-engine.ts", "../../src/main/engine/opencode/opencode-engine.ts"], ["changes.tsx", "../../src/renderer/views/changes.tsx"]],
+  },
+  {
+    id: "L-604", epic: 6, title: "Commit from the app", priority: "P1", size: "M",
+    release: "Next", status: "blocked", phase: "P1", dependsOn: [],
+    summary: "Commit sheet with file checkboxes, drafted editable message and git error output.",
+    note: "Gap: Push and open pull request waits for L-702. Commit, staging only ticked paths, hook output and the success toast ship.",
+    criteria: ["Sheet lists files in Source/Generated groups.", "Message is drafted and editable.", "Git errors surface; push/PR is provider-gated."],
+    blocker: "Blocked by the missing source-control connector (L-702).",
+    code: [["commit.ts", "../../src/renderer/commit.ts"], ["commit-sheet.tsx", "../../src/renderer/components/commit-sheet.tsx"], ["commit.ts", "../../src/main/project/commit.ts"]],
+  },
+  {
+    id: "L-701", epic: 7, title: "Settings navigation and search", priority: "P0", size: "S",
+    release: "MVP", status: "done", phase: "M4", dependsOn: [],
+    summary: "Grouped settings navigation, cross-section search with highlight, and Back to app.",
+    note: "Shipped. Sections without a built story show their current state rather than fake controls.",
+    criteria: ["Personal/Models/Workspace groups.", "Search filters and highlights matches.", "Back to app returns to the previous screen."],
+    code: [["settings.tsx", "../../src/renderer/views/settings.tsx"], ["settings-meta.ts", "../../src/renderer/settings-meta.ts"], ["settings-search.ts", "../../src/renderer/settings-search.ts"]],
+  },
+  {
+    id: "L-702", epic: 7, title: "Code providers", priority: "P0", size: "M",
+    release: "MVP", status: "blocked", phase: "Blocked", dependsOn: [],
+    summary: "GitHub/GitLab/Bitbucket/Azure DevOps connection rows, OAuth, self-hosted URLs and expiry state.",
+    note: "The pinned engine has no source-control connector, repository or pull-request API. This blocks the push/PR parts of L-604 and L-820.",
+    blocker: "Blocked by engine 2.5.1: no connector API. Needs a product-owned connector layer, an engine upgrade, or a documented manual-push non-goal.",
+    criteria: ["One row per provider with state words and one action.", "OAuth in the system browser.", "Self-hosted base URLs and expiry warnings."],
+    code: [],
+  },
+  {
+    id: "L-703", epic: 7, title: "Account and organization", priority: "P1", size: "S",
+    release: "Next", status: "blocked", phase: "Blocked", dependsOn: [],
+    summary: "Account and organization card, roles, member count and app-permission policy.",
+    note: "No identity or organization layer exists. Also blocks the L-105 account row and org policy in L-706.",
+    blocker: "Blocked by the absence of an identity/org backend.",
+    criteria: ["Account row with avatar, name, email and manage action.", "Organization row with role and member count.", "Owner app-permission policy."],
+    code: [],
+  },
+  {
+    id: "L-704", epic: 7, title: "Your API keys", priority: "P0", size: "M",
+    release: "MVP", status: "done", phase: "M4", dependsOn: [],
+    summary: "Add, test and remove provider keys with redaction, provider errors and session impact.",
+    note: "Shipped. Keys live in the engine credential store, not the OS keychain as written; the UI names the source and rolls back a failed test.",
+    criteria: ["Keys redacted to the last four.", "Add runs a test and shows Verified or the provider error.", "Remove confirms and lists affected chats."],
+    code: [["settings.tsx", "../../src/renderer/views/settings.tsx"], ["gateway.ts", "../../src/main/credentials/gateway.ts"], ["summary.ts", "../../src/main/credentials/summary.ts"]],
+  },
+  {
+    id: "L-705", epic: 7, title: "Appearance", priority: "P1", size: "S",
+    release: "Next", status: "done", phase: "P1", dependsOn: [],
+    summary: "Density, code font size and reduced background texture.",
+    note: "Shipped as dark-only by decision; there is no light/match-system theme switch. Density, code size and texture controls apply instantly.",
+    criteria: ["Density Comfortable/Compact.", "Code font size 11–16px.", "Reduce texture; theme switch is a recorded non-goal."],
+    code: [["settings.tsx", "../../src/renderer/views/settings.tsx"], ["styles.css", "../../src/renderer/styles.css"]],
+  },
+  {
+    id: "L-706", epic: 7, title: "Cloud environments and secrets", priority: "P2", size: "L",
+    release: "Later", status: "blocked", phase: "Blocked", dependsOn: [],
+    summary: "Cloud runtime definitions, setup scripts and write-only shared secrets.",
+    note: "No cloud runtime or secret backend exists. This blocks the runtime picker in L-202, remote fanout, and link sharing in L-307.",
+    blocker: "Blocked by the absence of a cloud runtime and secret backend.",
+    criteria: ["Environment name, base image, setup script and secret access.", "Secrets are write-only after save.", "Environments appear in the runtime picker."],
+    code: [],
+  },
+
+  // Epic 8 — Fanout
+  {
+    id: "L-801", epic: 8, title: "Start a fanout", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F1", dependsOn: ["L-201", "L-202"],
+    summary: "Start Fanout from the rail +, the home Session/Fanout switch, or Continue as fanout in an existing chat.",
+    note: "Implemented: all three entry points, the Session/Fanout switch and hint, an immediate Planning screen with live lead progress and a Planning row in the rail, git/non-git guards and an editable target branch; Continue as fanout carries the last 12 chat messages to the lead. Remaining: the fanout title is not editable, uncommitted changes are surfaced in preflight rather than with Commit first/Continue anyway before planning, and the no-key state has no inline Add a key link.",
+    criteria: ["All three entry points work.", "First prompt creates a Planning fanout and opens F1.", "Target branch defaults to feat/<slug> and can be changed."],
+    code: [["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["app-store.ts", "../../src/renderer/store/app-store.ts"], ["planner.ts", "../../src/main/fanout/planner.ts"], ["service.ts", "../../src/main/fanout/service.ts"]],
+  },
+  {
+    id: "L-802", epic: 8, title: "Lead investigates and asks clarifying questions", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F1", dependsOn: ["L-303", "L-304"],
+    summary: "A read-only lead session reads the repo, asks only plan-changing questions, and revises the draft from answers.",
+    note: "Implemented: read-only planning policy (read/list/glob/grep allowed, edit/shell denied), strict JSON plan with one repair, a live Planning screen showing the phase, current tool, read count and elapsed time, question cards with recommended/default/custom answers, unanswered defaults in preflight, and the Plans only, no edits label. Answers bump the local draft and show Plan updated from your answer but do not trigger a lead revision. Remaining: the planning screen is a phase view rather than a full collapsible tool timeline, options are marked Recommended rather than literally pre-selected, and the real-provider path has not been probed.",
+    criteria: ["Lead writes are refused during Planning.", "Question cards show 2–4 options with a recommendation.", "Answers update the draft plan within 10 seconds."],
+    code: [["planner.ts", "../../src/main/fanout/planner.ts"], ["plan.ts", "../../src/main/fanout/plan.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-803", epic: 8, title: "Draft plan panel", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F1", dependsOn: ["L-802"],
+    summary: "A 520px plan pane with stats, task cards, dependency labels, revision markers and draft comparison.",
+    note: "Implemented: 520px plan pane, stats (sub-agents, tasks, max parallel, parallel-aware estimate), ordered cards with role/title/estimate/description/scope/model/dependency labels, amber dependency text, protected LEAD task, >8 warning, and Compare with draft n−1 for plan edits. Remaining: Changed markers need lead revisions, which are not implemented; single-chain plans do not suggest a normal session yet.",
+    criteria: ["Plan stats and ordered task cards.", "LEAD integration task is last and protected.", "Draft revisions and Compare with draft n−1."],
+    code: [["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-plan.ts", "../../src/renderer/fanout-plan.ts"], ["fanout-plan.test.ts", "../../tests/unit/fanout-plan.test.ts"]],
+  },
+  {
+    id: "L-804", epic: 8, title: "Edit the plan by hand", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F1", dependsOn: ["L-803"],
+    summary: "Inline task editor with add/split/merge/reorder/remove, dependency validation, overlap warnings and undo.",
+    note: "Implemented: inline editing of every task field, Add, Split, Merge (two selected, cycles prevented), drag and arrow reorder, dependency multi-select with named cycle errors, per-card concurrent-scope overlap warnings (including on both cards), model-unavailable warnings, remove with a re-plan/remove-dependants choice, Edited by you markers, and Ctrl+Z/Undo. Remaining: Split is a local two-part edit rather than a lead round-trip; no-match glob warnings and lead overwrite suggestions are not implemented.",
+    criteria: ["Every task field is editable; Add/Split/Merge/Remove work.", "Cycles disable approval; concurrent scope overlaps warn.", "Manual edits are marked and protected from lead overwrite."],
+    code: [["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-plan.ts", "../../src/renderer/fanout-plan.ts"], ["shared fanout-plan.ts", "../../src/shared/fanout-plan.ts"], ["fanout-plan.test.ts", "../../tests/unit/fanout-plan.test.ts"]],
+  },
+  {
+    id: "L-805", epic: 8, title: "Approve and fan out", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F1", dependsOn: ["L-804", "L-821"],
+    summary: "Preflight sheet, worktree/branch creation, frozen approved plan, and transition to the run board.",
+    note: "Implemented: preflight with plan structure, models used, git worktrees, working tree, disk, parallelism, unanswered questions and overlap checks; blocked checks disable Start and warnings require acknowledgement; atomic worktree creation with rollback; Running transition with the Run tab; frozen read-only plan and a placeholder run board. Remaining: token/cost ranges and a runtime check are not shown, and no sub-agents start after approval (L-806).",
+    criteria: ["Preflight shows cost, keys, worktrees, cycles and unanswered questions.", "Blocked checks disable Start; warnings need acknowledgement.", "Worktrees and fo/integration are created; plan frozen as v1."],
+    code: [["service.ts", "../../src/main/fanout/service.ts"], ["ipc.ts", "../../src/main/fanout/ipc.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-806", epic: 8, title: "Run board with one lane per sub-agent", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F2", dependsOn: ["L-805"],
+    summary: "One lane per task with state, steps, now box, handoff summary, model/token footer and lane actions.",
+    note: "Implemented: keyed lanes in plan order (four visible at the target width with horizontal scroll), role/title/branch/diff headers, state words with elapsed time, todowrite step checklists that keep the current step in view, the now box, dashed handoffs, model/token footers, state borders, and Open/Answer/Start early/Retry actions. Remaining: Open shows a lane summary rather than the full L-812 transcript; changed-step marks can persist until the lane ends; handoffs render the agent's raw markdown.",
+    criteria: ["Lanes in plan order, up to four visible at 1280px.", "State words, steps, now box and handoff summary.", "Updates within 1 second with no full-board flicker."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-run.ts", "../../src/shared/fanout-run.ts"]],
+  },
+  {
+    id: "L-807", epic: 8, title: "Dependency map", priority: "P1", size: "M",
+    release: "Fanout v1.1", status: "done", phase: "F2", dependsOn: ["L-806"],
+    summary: "A left-to-right graph of task dependencies with state words, solid/dashed edges and lane navigation.",
+    note: "Shipped with dependency-depth layout ending at LEAD, role + state words with state fills (green done, accent running, amber needs you, neutral queued, red failed), solid edges from finished tasks and dashed edges otherwise, a parallel/needs-you summary, role-only compact nodes above eight tasks, click-to-scroll lane highlighting, and a visually-hidden text description.",
+    criteria: ["Nodes carry role and state in words.", "Finished edges solid, pending edges dashed.", "Clicking a node highlights its lane; text alternative exists."],
+    code: [["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-run.ts", "../../src/shared/fanout-run.ts"]],
+  },
+  {
+    id: "L-808", epic: 8, title: "Needs you inbox and escalation routing", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F2", dependsOn: ["L-501", "L-502", "L-809"],
+    summary: "Sub-agent escalations go to the lead first; only product/security/cost/scope decisions reach the developer.",
+    note: "Implemented: one inbox beside the map with a live count; safe shell commands (tests, builds, searches, read-only git) are auto-approved, while commands that read secrets or credentials, delete/discard files, push or publish still come to the Review dialog with a specific reason; question rows answer in place with options or custom text; answers go to the sub-agent and are stored as decisions the lead reuses for the same question; OS notifications are suppressed for fanout sub-agents so the inbox is the single surface; empty state text. Remaining: every question is forwarded rather than first answered by a real lead policy; duplicate questions are not merged; notifications after five minutes and override of lead-resolved items are not implemented.",
+    criteria: ["Lead answers from plan/brief/code where allowed and logs it.", "Inbox shows count, role, item and Answer/Review.", "Answers propagate to agent and lead; >5min notifies."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-runtime.test.ts", "../../tests/unit/fanout-runtime.test.ts"]],
+  },
+  {
+    id: "L-809", epic: 8, title: "Lead activity feed and coordination", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F2", dependsOn: ["L-806"],
+    summary: "Overall progress and a persisted lead feed covering handoffs, unblocking, answers, scope and overlaps.",
+    note: "Implemented: Overall progress with done/running/needs-you counts, estimate and token total; a persisted LEAD feed with timestamps, task roles, start/handoff/approval/question/answer/unblock/overlap entries, clickable path chips; overlap serialisation; and handoff-time scope violations are detected, logged and returned to the agent. Remaining: scope writes are not blocked before execution (L-813), re-plans are not shown for approval, and the handoff review is deterministic rather than a live lead.",
+    criteria: ["Overall bar/counts/time/tokens.", "One-sentence feed entries with timestamps and links.", "Handoff review and overlap serialization decisions recorded."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-runtime.test.ts", "../../tests/unit/fanout-runtime.test.ts"]],
+  },
+  {
+    id: "L-810", epic: 8, title: "Scheduling and parallelism", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F2", dependsOn: ["L-806", "L-823"],
+    summary: "Queued tasks start after dependencies, rebase onto finished branches, and never exceed the parallel limit.",
+    note: "Implemented: dependency release on completion, the 1–8 parallel cap (counting a task waiting for you as active), scope-conflict serialisation, Start early with a confirmation explaining possible rework, and Blocked: Wx failed for dependants. A real worktree is rebased onto finished dependency branches when the directory exists. Remaining: a rebase conflict marks the lane failed instead of handing the decision to the lead; there is no rebase retry beyond the lane Retry action.",
+    criteria: ["Queued task starts within 5 seconds of its last dependency.", "Rebase conflicts go to the lead before running.", "Running count never exceeds the 1–8 limit."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout-runtime.test.ts", "../../tests/unit/fanout-runtime.test.ts"]],
+  },
+  {
+    id: "L-811", epic: 8, title: "Global controls and sidebar tree", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F2", dependsOn: ["L-806", "L-104"],
+    summary: "Pause/resume/stop the whole fanout, message the lead, and expand the fanout row into LEAD/W1…Wn children.",
+    note: "Implemented: Pause (cancels active turns and pauses the fanout), Resume (restarts paused sessions and schedules queued work), Stop with confirmation (keeps worktrees and changes), Message lead (opens the lead session), an expandable sidebar tree with a role/state child per lane that opens the detail view, and a footer that switches to This fanout tokens. Remaining: pause acts immediately rather than at the next safe tool boundary; resume starts a new continue turn rather than restoring the exact step; Message lead opens the planning lead session rather than a dedicated coordination thread.",
+    criteria: ["Pause/resume/stop reach safe points; stop keeps worktrees and changes.", "Sidebar child rows link to agents; fanout row links to board.", "Footer switches to This fanout tokens."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["rail.tsx", "../../src/renderer/views/rail.tsx"]],
+  },
+  {
+    id: "L-812", epic: 8, title: "Sub-agent detail view", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F3", dependsOn: ["L-806", "L-303"],
+    summary: "F3 breadcrumb, lineage, pinned brief, live session, scoped changes and agent actions.",
+    note: "Implemented: opening a lane or a sidebar child shows the sub-agent detail with its role/state/attempt, branch and worktree path, +/− and tokens, pinned brief, scope, Done-when, lineage line, live transcript (history is loaded into the existing message/tool renderer), handoff, Back to board, and model/autonomy/stop/retry/skip/message actions. Remaining: it is a modal rather than the full F3 screen; breadcrumb links and the side Changes tab with a base-branch diff are not built.",
+    criteria: ["Breadcrumb, lineage and Back to board.", "Pinned brief with Done-when criteria.", "Right panel shows worktree, scope, changes and actions."],
+    code: [["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["app-store.ts", "../../src/renderer/store/app-store.ts"], ["runtime.ts", "../../src/main/fanout/runtime.ts"]],
+  },
+  {
+    id: "L-813", epic: 8, title: "File scope enforcement", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F3", dependsOn: ["L-804", "L-808"],
+    summary: "Block writes outside a task's scope before they run, escalate to the lead, and serialize widened overlaps.",
+    note: "Implemented: scoped edit permissions for medium autonomy (low asks for every edit), per-agent autonomy changes, and an approval reason/feed entry when an edit request names a file outside the task scope. Remaining: the engine still decides the request, shell writes are not classified, there is no lead widen/reassign/refuse flow, and a widened scope does not serialize overlapping runs.",
+    criteria: ["Out-of-scope writes are blocked before execution.", "Lead can widen, reassign or refuse; widening is logged.", "Reads never blocked; shell stays in the worktree."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"]],
+  },
+  {
+    id: "L-814", epic: 8, title: "Intervene in one sub-agent", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F3", dependsOn: ["L-812"],
+    summary: "Message, stop, retry, reassign, change model or skip one sub-agent with attempt history.",
+    note: "Implemented from the lane detail: steer a message (logged in the lead feed), stop one task and block its dependants, retry a failed/stopped task with notes, change the model, skip a task, and change autonomy per agent. Attempts increment on retry and show in the header. Remaining: Reassign (lead rewrites the brief) is not built; retry reuses the same worktree rather than creating a fresh one; previous attempt transcripts are not kept alongside the current attempt; stopped partial edits are not marked Incomplete.",
+    criteria: ["Message goes to agent; lead sees and logs it.", "Stop/retry/reassign/model/skip each work and preserve attempts.", "Autonomy override applies per agent."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-runtime.test.ts", "../../tests/unit/fanout-runtime.test.ts"]],
+  },
+  {
+    id: "L-815", epic: 8, title: "Handoff and definition of done", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F3", dependsOn: ["L-809", "L-812"],
+    summary: "Structured handoff, lead verification against Done-when, two-retry limit and interface propagation.",
+    note: "Implemented: fixed JSON handoff prompt and parsing, structured fields in the detail view/report, interface propagation into dependent briefs, a real scope check against git status and declared files, the project test script run in the task worktree, one automatic return with an attempts counter, the Returned by lead reason, and a recovery inbox after two failures with Retry with notes, Skip or Stop fanout. Remaining: semantic Done-when review by a live lead, strict field enforcement when an agent falls back to free-form text, and a full attempt-transcript history.",
+    criteria: ["Fixed handoff fields are accepted and shown.", "Lead checks tests, scope and Done-when; failures return the task.", "After two failures, Retry/Skip/Stop appears; interfaces reach dependants."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"], ["fanout-report.ts", "../../src/shared/fanout-report.ts"]],
+  },
+  {
+    id: "L-816", epic: 8, title: "Lead merges task branches in order", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F4", dependsOn: ["L-815"],
+    summary: "Dependency-order merges into fo/integration, integration report, merge table and lead fix-up row.",
+    note: "Implemented: all tasks done or skipped moves to Integrating; real worktrees merge into fo/integration in plan order; the integration branch is rebased onto the target first; merge table and report; target branch untouched during integration; combined diff captured. Remaining: no LEAD fix-up row or per-row Diff link; conflicts are auto-resolved by keeping the incoming task and must be reviewed as overlaps.",
+    criteria: ["All tasks Done/Skipped moves the fanout to Integrating.", "Merges follow dependency order; report and table show results.", "Target branch is untouched during integration."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-817", epic: 8, title: "Overlaps and conflict resolution", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F4", dependsOn: ["L-816"],
+    summary: "Git and symbol-level overlaps as cards, three-way view, accept/reject/reopen and a final-merge gate.",
+    note: "Implemented: git conflicts become overlap cards with file, roles and the kept version; the lead resolves by keeping the incoming branch; cards accept or reject with a note; the final merge stays disabled until every overlap is accepted. Remaining: no three-way view, symbol-level overlap detection, call-site list or reopen-only-that-task flow.",
+    criteria: ["Each overlap explains agents, versions, kept result and call sites.", "Accept/reject with note; rejection returns only that task to Running.", "Final merge blocked until every overlap is accepted."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-818", epic: 8, title: "Verification checks", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F4", dependsOn: ["L-816"],
+    summary: "Type/test/lint/build and custom checks on fo/integration, with one lead fix and failure handling.",
+    note: "Implemented: detects npm, pnpm or yarn typecheck/test/lint/build scripts, runs them in fo/integration with a timeout, shows ok/fail marks, summaries and inline output, supports re-running failed checks, blocks the final merge while a check fails, and also runs the Test script against each task worktree during handoff verification. Remaining: no custom check settings editor, no lead fix attempt, no send-back/fix-myself/merge-anyway action menu.",
+    criteria: ["Checks show mark, name and summary.", "Failure output inline; lead gets one fix attempt.", "Still failing offers send back/fix myself/merge anyway with typed confirmation."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["command.ts", "../../src/main/fanout/command.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-819", epic: 8, title: "Review the combined diff", priority: "P1", size: "M",
+    release: "Fanout v1.1", status: "partial", phase: "F4", dependsOn: ["L-602", "L-816"],
+    summary: "Combined integration diff with role attribution, role filtering, role-to-step links and hunk revert.",
+    note: "Implemented: the Integrate tab shows the combined diff stat and patch for fo/integration against the target branch. Remaining: no per-role attribution, agent filter, role-to-step link or hunk revert.",
+    criteria: ["Source/Generated combined diff with role tags.", "Filter by agent; role tag opens the producing step.", "Reverting a hunk records a lead fix-up and re-runs checks."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-820", epic: 8, title: "Final merge or pull request", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F5", dependsOn: ["L-817", "L-818", "L-702"],
+    summary: "Final merge or PR, result panel, worktree/branch cleanup and history transition.",
+    note: "Implemented: local merge into the target branch with a clean-working-tree guard and a commit message listing the tasks; removes task worktrees and branches, keeps fo/integration, sets Merged and updates the rail history row; result summary shows branches, lines, tokens and agents. Remaining: Open pull request is disabled without a connected provider (L-702); no squash option, retention cleanup or protected-branch push fallback.",
+    criteria: ["Merge enabled only with all checks and overlaps accepted.", "PR path uses the connected provider when L-702 exists.", "Cleanup, Merged status and history move are correct."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-821", epic: 8, title: "Budgets and cost limits", priority: "P0", size: "M",
+    release: "Fanout v1", status: "partial", phase: "F1/F5", dependsOn: ["L-105"],
+    summary: "Token/cost budget per fanout with preflight estimates, 80% warning, 100% pause and per-agent usage.",
+    note: "Implemented: a token budget field in the plan and preflight, a Settings default, an Overall token meter, a feed warning at 80%, automatic Pause at 100% and a flag when one agent uses 40%. Remaining: no price table or cost range, no Raise budget/Stop inbox item, and the budget cannot be raised while the fanout is paused.",
+    criteria: ["Preflight shows per-model token/cost ranges labelled estimate.", "80% warns; 100% pauses with raise/stop.", "Lane/detail/report show per-agent usage; >40% agent is flagged."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-822", epic: 8, title: "Crash recovery and resume", priority: "P0", size: "L",
+    release: "Fanout v1", status: "partial", phase: "F5", dependsOn: ["L-811"],
+    summary: "Persist every event, reopen interrupted fanouts Paused, resume agents and verify worktrees.",
+    note: "Implemented: a running fanout found after relaunch opens Paused with the Griphook closed banner; Resume adopts the persisted run, reattaches known sessions, sends continue prompts and queues sessions the engine no longer knows; plan, lanes, feed, inbox and decisions persist after every meaningful event. Remaining: no exact last-step resume or interrupted-tool reporting, no worktree corruption verification, and no sleep/network pause.",
+    criteria: ["Plan/briefs/handoffs/feed/conversations persist after every event.", "Restart opens Paused with Resume; mid-flight tools are interrupted.", "Missing/corrupt worktrees mark tasks Failed with Retry."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["service.ts", "../../src/main/fanout/service.ts"]],
+  },
+  {
+    id: "L-823", epic: 8, title: "Fanout defaults in Settings", priority: "P1", size: "M",
+    release: "Fanout v1.1", status: "partial", phase: "F0/F5", dependsOn: ["L-701"],
+    summary: "Lead/sub-agent models, parallel limit, autonomy, budget, worktree location, retention and escalation kinds.",
+    note: "Implemented: Settings > Fanout defaults for lead/sub-agent models, maximum parallel, autonomy, token budget, worktree folder and integration retention; values persist and max parallel, autonomy, budget and models apply to new fanouts. Remaining: project overrides and the escalation list are not built; worktree path and retention are stored but not yet applied.",
+    criteria: ["Defaults cover models, parallelism, autonomy, budget, path and retention.", "Escalate-to-me list configures lead forwarding.", "Project overrides show a badge; changes apply only to new fanouts."],
+    code: [["settings-types.ts", "../../src/shared/settings-types.ts"], ["settings/service.ts", "../../src/main/settings/service.ts"], ["settings.tsx", "../../src/renderer/views/settings.tsx"], ["service.ts", "../../src/main/fanout/service.ts"]],
+  },
+  {
+    id: "L-824", epic: 8, title: "Fanout history and report", priority: "P1", size: "M",
+    release: "Fanout v1.1", status: "partial", phase: "F5", dependsOn: ["L-820"],
+    summary: "Finished fanouts in history with a read-only board, Markdown report and plan reuse.",
+    note: "Implemented: finished fanouts stay in the rail with outcome and agent count; opening one shows the read-only Plan/Run/Integrate board as it ended; Export report writes a Markdown report with plan, handoffs, decisions, checks, feed and cost; Reuse plan clones the plan into a new Planning fanout. Remaining: no 30-day archive move.",
+    criteria: ["Finished fanouts show outcome and agent count; archive after 30 days.", "Read-only board includes plan/feed/handoffs/integration report.", "Export Markdown and Reuse plan work."],
+    code: [["fanout-report.ts", "../../src/shared/fanout-report.ts"], ["service.ts", "../../src/main/fanout/service.ts"], ["fanout.tsx", "../../src/renderer/views/fanout.tsx"]],
+  },
+  {
+    id: "L-825", epic: 8, title: "Project verification checks and agent profiles", priority: "P1", size: "M",
+    release: "Fanout v1.1", status: "partial", phase: "F5", dependsOn: ["L-818", "L-701"],
+    summary: "Project check commands and agent profiles, shared through a project YAML file.",
+    note: "Partially implemented through verification: project npm/pnpm/yarn scripts are detected and used for typecheck/test/lint/build. Remaining: no Settings > Project > Checks editor, agent profiles per task, or .lathe/fanout.yml read/write.",
+    criteria: ["Checks have name, command, timeout and merge-blocking flag.", "Profiles can be chosen per task.", "Project YAML is read/written and differences from defaults are shown."],
+    code: [["runtime.ts", "../../src/main/fanout/runtime.ts"], ["command.ts", "../../src/main/fanout/command.ts"]],
+  },
+];
+
+const state = {
+  status: "all",
+  epic: "all",
+  priority: "all",
+  release: "all",
+  query: "",
+  hideDone: false,
+  expandAll: false,
+};
+
+const STORAGE_KEY = "griphook.storyBoard.filters.v1";
+const statusCounts = { done: 0, partial: 0, todo: 0, blocked: 0 };
+
+for (const story of STORIES) {
+  statusCounts[story.status] += 1;
+}
+
+function esc(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function saveFilters() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      status: state.status,
+      epic: state.epic,
+      priority: state.priority,
+      release: state.release,
+      query: state.query,
+      hideDone: state.hideDone,
+      expandAll: state.expandAll,
+    }));
+  } catch {
+    // Private windows and blocked storage just lose the preference.
+  }
+}
+
+function loadFilters() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return;
+    const value = JSON.parse(raw);
+    if (typeof value !== "object" || value === null) return;
+    if (typeof value.status === "string" &&
+        (value.status === "all" || Object.hasOwn(statusCounts, value.status))) {
+      state.status = value.status;
+    }
+    if (value.epic === "all" || /^[1-8]$/.test(String(value.epic))) state.epic = String(value.epic);
+    if (["all", "P0", "P1", "P2"].includes(value.priority)) state.priority = value.priority;
+    if (value.release === "all" || RELEASES.includes(value.release)) state.release = value.release;
+    if (typeof value.query === "string") state.query = value.query;
+    if (typeof value.hideDone === "boolean") state.hideDone = value.hideDone;
+    if (typeof value.expandAll === "boolean") state.expandAll = value.expandAll;
+  } catch {
+    // Ignore corrupt preferences.
+  }
+}
+
+function statusCountsFor(list) {
+  const counts = { done: 0, partial: 0, todo: 0, blocked: 0 };
+  for (const story of list) counts[story.status] += 1;
+  return counts;
+}
+
+function progressBar(counts, total) {
+  const done = total === 0 ? 0 : (counts.done / total) * 100;
+  const partial = total === 0 ? 0 : (counts.partial / total) * 100;
+  const blocked = total === 0 ? 0 : (counts.blocked / total) * 100;
+  return (
+    '<div class="progress" aria-hidden="true">' +
+    '<i class="p-done" style="width:' + done.toFixed(2) + '%"></i>' +
+    '<i class="p-partial" style="width:' + partial.toFixed(2) + '%"></i>' +
+    '<i class="p-blocked" style="width:' + blocked.toFixed(2) + '%"></i>' +
+    "</div>"
+  );
+}
+
+function renderSummary() {
+  const total = STORIES.length;
+  const summary = document.getElementById("summaryCards");
+  const cards = [
+    ["Total stories", String(total), "Epics 1–8"],
+    ["Done", String(statusCounts.done), "All acceptance criteria pass"],
+    ["Partial", String(statusCounts.partial), "One precise gap remains"],
+    ["Not started", String(statusCounts.todo), "Mostly Epic 8"],
+    ["Blocked", String(statusCounts.blocked), "Engine or backend missing"],
+  ];
+  summary.innerHTML = cards.map(([label, value, sub]) =>
+    '<div class="stat"><span class="stat-label">' + esc(label) + '</span><strong class="stat-value">' +
+    esc(value) + '</strong><span class="stat-sub">' + esc(sub) + "</span></div>"
+  ).join("");
+
+  const done = statusCounts.done;
+  const partial = statusCounts.partial;
+  const blocked = statusCounts.blocked;
+  const weighted = total === 0 ? 0 : Math.round(((done + partial * 0.5) / total) * 100);
+  document.getElementById("overallText").textContent =
+    done + " done · " + partial + " partial · " + statusCounts.todo + " to start · " +
+    blocked + " blocked · " + weighted + "% weighted";
+  document.getElementById("overallBar").innerHTML =
+    '<i class="p-done" style="width:' + ((done / total) * 100).toFixed(2) + '%"></i>' +
+    '<i class="p-partial" style="width:' + ((partial / total) * 100).toFixed(2) + '%"></i>' +
+    '<i class="p-blocked" style="width:' + ((blocked / total) * 100).toFixed(2) + '%"></i>';
+}
+
+function renderReleases() {
+  const target = document.getElementById("releaseCards");
+  target.innerHTML = RELEASES.map((release) => {
+    const list = STORIES.filter((story) => story.release === release);
+    const counts = statusCountsFor(list);
+    return (
+      '<article class="release"><div class="release-head"><b>' + esc(release) +
+      '</b><span>' + counts.done + "/" + list.length + " done</span></div>" +
+      progressBar(counts, list.length) +
+      '<div class="stat-sub">' + counts.partial + " partial · " + counts.blocked +
+      " blocked · " + counts.todo + " to start</div></article>"
+    );
+  }).join("");
+}
+
+function renderStatusFilters() {
+  const entries = [["all", "All", STORIES.length], ["done", "Done", statusCounts.done],
+    ["partial", "Partial", statusCounts.partial], ["todo", "Not started", statusCounts.todo],
+    ["blocked", "Blocked", statusCounts.blocked]];
+  document.getElementById("statusFilters").innerHTML = entries.map(([value, label, count]) =>
+    '<button type="button" data-status="' + value + '" aria-pressed="' +
+    (state.status === value) + '">' + esc(label) + '<span style="margin-left:6px;color:var(--ink-4)">' +
+    count + "</span></button>"
+  ).join("");
+}
+
+function matches(story) {
+  if (state.status !== "all" && story.status !== state.status) return false;
+  if (state.epic !== "all" && String(story.epic) !== state.epic) return false;
+  if (state.priority !== "all" && story.priority !== state.priority) return false;
+  if (state.release !== "all" && story.release !== state.release) return false;
+  if (state.hideDone && story.status === "done") return false;
+  const query = state.query.trim().toLowerCase();
+  if (query.length === 0) return true;
+  const haystack = [
+    story.id, story.title, story.summary, story.note, story.blocker || "",
+    ...(story.criteria || []), ...(story.dependsOn || []), story.release, story.phase,
+  ].join(" ").toLowerCase();
+  return haystack.includes(query);
+}
+
+function storyCard(story) {
+  const code = (story.code || []).map(([label, href]) =>
+    '<a href="' + esc(href) + '">' + esc(label) + "</a>"
+  ).join("");
+  const criteria = (story.criteria || []).map((item) => "<li>" + esc(item) + "</li>").join("");
+  const depends = (story.dependsOn || []).length > 0
+    ? '<p class="depends">Depends on: ' + story.dependsOn.map(esc).join(", ") + "</p>"
+    : "";
+  const storyDoc = story.epic === 8 ? "stories-fanout.md" : "stories-v2.md";
+  const detailLink = '<a href="' + storyDoc + '">Story doc</a>';
+  return (
+    '<article class="story" data-status="' + esc(story.status) + '">' +
+    '<div class="story-top"><span class="story-id">' + esc(story.id) + "</span>" +
+    '<span class="pill status-' + esc(story.status) + '">' + esc(STATUS_LABELS[story.status]) + "</span></div>" +
+    "<h3>" + esc(story.title) + "</h3>" +
+    '<p class="summary">' + esc(story.summary) + "</p>" +
+    '<div class="meta-row"><span class="chip ' + story.priority.toLowerCase() + '">' + esc(story.priority) +
+    '</span><span class="chip">' + esc(story.size) + '</span><span class="chip">' + esc(story.release) +
+    '</span><span class="chip">Epic ' + story.epic + '</span><span class="chip">' + esc(story.phase) + "</span></div>" +
+    '<p class="note">' + esc(story.note) + "</p>" +
+    (story.blocker ? '<p class="blocker">' + esc(story.blocker) + "</p>" : "") +
+    "<details" + (state.expandAll ? " open" : "") + "><summary>Acceptance criteria and links</summary>" +
+    "<ul>" + criteria + "</ul>" + depends +
+    '<p class="links">' + detailLink + (code ? " " + code : "") + "</p></details>" +
+    "</article>"
+  );
+}
+
+function render() {
+  const visible = STORIES.filter(matches);
+  document.getElementById("resultCount").textContent =
+    "Showing " + visible.length + " of " + STORIES.length + " stories.";
+
+  const root = document.getElementById("epics");
+  if (visible.length === 0) {
+    root.innerHTML = '<p class="empty">No stories match these filters.</p>';
+    return;
+  }
+
+  const groups = new Map();
+  for (const story of visible) {
+    if (!groups.has(story.epic)) groups.set(story.epic, []);
+    groups.get(story.epic).push(story);
+  }
+
+  root.innerHTML = [...groups.keys()].sort((a, b) => a - b).map((epic) => {
+    const list = groups.get(epic);
+    const counts = statusCountsFor(list);
+    const total = STORIES.filter((story) => story.epic === epic).length;
+    return (
+      '<section class="epic" aria-labelledby="epic-' + epic + '">' +
+      '<div class="epic-head"><span class="epic-num">EPIC ' + epic + "</span>" +
+      '<h2 id="epic-' + epic + '">' + esc(EPICS[epic]) + "</h2>" +
+      '<span class="epic-counts">' + counts.done + " done · " + counts.partial +
+      " partial · " + counts.todo + " to start · " + counts.blocked + " blocked" +
+      '<span class="epic-progress" style="display:inline-block;vertical-align:middle;margin-left:10px">' +
+      '<i style="width:' + (total === 0 ? 0 : (counts.done / total) * 100).toFixed(2) + '%"></i></span>' +
+      "</span></div>" +
+      '<div class="story-grid">' + list.map(storyCard).join("") + "</div></section>"
+    );
+  }).join("");
+}
+
+function bindToolbar() {
+  const search = document.getElementById("search");
+  const epic = document.getElementById("epicFilter");
+  const priority = document.getElementById("priorityFilter");
+  const release = document.getElementById("releaseFilter");
+  const hideDone = document.getElementById("hideDone");
+  const expandAll = document.getElementById("expandAll");
+
+  search.value = state.query;
+  epic.value = state.epic;
+  priority.value = state.priority;
+  release.value = state.release;
+  hideDone.checked = state.hideDone;
+  expandAll.checked = state.expandAll;
+
+  search.addEventListener("input", () => {
+    state.query = search.value;
+    saveFilters();
+    render();
+  });
+  epic.addEventListener("change", () => {
+    state.epic = epic.value;
+    saveFilters();
+    render();
+  });
+  priority.addEventListener("change", () => {
+    state.priority = priority.value;
+    saveFilters();
+    render();
+  });
+  release.addEventListener("change", () => {
+    state.release = release.value;
+    saveFilters();
+    render();
+  });
+  hideDone.addEventListener("change", () => {
+    state.hideDone = hideDone.checked;
+    saveFilters();
+    render();
+  });
+  expandAll.addEventListener("change", () => {
+    state.expandAll = expandAll.checked;
+    saveFilters();
+    render();
+  });
+  document.getElementById("statusFilters").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-status]");
+    if (button === null) return;
+    state.status = button.dataset.status;
+    saveFilters();
+    renderStatusFilters();
+    render();
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    state.status = "all";
+    state.epic = "all";
+    state.priority = "all";
+    state.release = "all";
+    state.query = "";
+    state.hideDone = false;
+    state.expandAll = false;
+    search.value = "";
+    epic.value = "all";
+    priority.value = "all";
+    release.value = "all";
+    hideDone.checked = false;
+    expandAll.checked = false;
+    saveFilters();
+    renderStatusFilters();
+    render();
+  });
+}
+
+loadFilters();
+renderSummary();
+renderReleases();
+renderStatusFilters();
+bindToolbar();
+render();
+</script>
+</body>
+</html>

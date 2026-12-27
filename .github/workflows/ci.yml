@@ -1,0 +1,97 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+          run_install: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Lint (includes boundary guard)
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Build main and renderer
+        run: pnpm build
+
+  boundary-guard:
+    name: boundary guard self-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+          run_install: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Guard must reject planted illegal imports
+        shell: bash
+        run: |
+          set +e
+          node scripts/check-boundaries.ts --target tests/fixtures/boundaries
+          status=$?
+          set -e
+
+          if [ "$status" -ne 1 ]; then
+            echo "::error::Expected boundary guard exit 1 for the fixture, got $status."
+            exit 1
+          fi
+
+          echo "OK: boundary guard rejected the fixture with exit 1."
+
+  # Binary fetching is intentionally disabled in CI for now. The lock now matches
+  # upstream latest (2.5.1); this job can be enabled when artifact caching and the
+  # packaging/distribution path land.
+  #
+  # fetch-engine:
+  #   name: fetch engine (manual)
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: pnpm/action-setup@v4
+  #       with:
+  #         version: 12.16.1
+  #         run_install: false
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version-file: .nvmrc
+  #         cache: pnpm
+  #     - run: pnpm install --frozen-lockfile
+  #     - run: pnpm fetch-engine --target linux-x64
+  #     - run: test -x resources/bin/opencode

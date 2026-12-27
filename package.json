@@ -1,0 +1,50 @@
+{
+  "name": "griphook",
+  "productName": "Griphook",
+  "desktopName": "griphook.desktop",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Local-first desktop shell for an external AI coding agent engine.",
+  "homepage": "https://griphook.app",
+  "license": "UNLICENSED",
+  "author": "Griphook",
+  "main": "./out/main/index.js",
+  "engines": {
+    "node": ">=22.20.0 <23",
+    "pnpm": ">=12.16.1 <13"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.web.json",
+    "lint": "oxlint --deny-warnings . && node scripts/check-boundaries.ts",
+    "test": "vitest run",
+    "check:boundaries": "node scripts/check-boundaries.ts",
+    "fetch-engine": "node scripts/fetch-engine.ts",
+    "probe:engine": "node scripts/probe-engine.ts",
+    "pack": "node scripts/verify-engine-assets.ts && electron-builder --dir",
+    "dist": "node scripts/verify-engine-assets.ts && electron-builder --linux AppImage deb",
+    "dist:all": "node scripts/verify-engine-assets.ts && electron-builder --linux",
+    "dist:appimage": "node scripts/verify-engine-assets.ts && electron-builder --linux AppImage",
+    "dist:rpm": "node scripts/verify-engine-assets.ts && electron-builder --linux rpm"
+  },
+  "dependencies": {
+    "@opencode/client": "2.5.1",
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/xterm": "5.5.0",
+    "solid-js": "1.9.20"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "oxlint": "1.97.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vite-plugin-solid": "2.11.17",
+    "vitest": "5.1.2"
+  }
+}
